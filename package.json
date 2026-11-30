@@ -105,7 +105,7 @@
     "webpack": "5.99.9"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "^22.14.0 || >=24.10.0"
   },
   "packageManager": "pnpm@12.23.0"
 }

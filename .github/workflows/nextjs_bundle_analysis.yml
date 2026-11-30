@@ -21,6 +21,13 @@ jobs:
     env:
       SKIP_ENV_VALIDATION: true
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Read the base branch's bundle artifact.
+      actions: read
+      # Create or update the bundle size comment on same-repository pull requests.
+      issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
 
@@ -105,10 +112,13 @@ jobs:
             const fs = require('fs')
             const comment = fs.readFileSync('.next/analyze/__bundle_analysis_comment.txt', 'utf8')
             core.setOutput('body', comment)
+            // The job summary also carries the result for pull requests from forks, which cannot comment.
+            await core.summary.addRaw(comment).write()
 
+      # Pull requests from forks get a read-only token, so only same-repository pull requests comment.
       - name: Find Comment
         uses: peter-evans/find-comment@v2
-        if: success() && github.event.number && steps.download-base.outputs.found_artifact == 'true'
+        if: success() && github.event.number && steps.download-base.outputs.found_artifact == 'true' && github.event.pull_request.head.repo.full_name == github.repository
         id: fc
         with:
           issue-number: ${{ github.event.number }}
@@ -116,14 +126,14 @@ jobs:
 
       - name: Create Comment
         uses: peter-evans/create-or-update-comment@v3
-        if: success() && github.event.number && steps.download-base.outputs.found_artifact == 'true' && steps.fc.outputs.comment-id == 0
+        if: success() && github.event.number && steps.download-base.outputs.found_artifact == 'true' && github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == 0
         with:
           issue-number: ${{ github.event.number }}
           body: ${{ steps.get-comment-body.outputs.body }}
 
       - name: Update Comment
         uses: peter-evans/create-or-update-comment@v3
-        if: success() && github.event.number && steps.download-base.outputs.found_artifact == 'true' && steps.fc.outputs.comment-id != 0
+        if: success() && github.event.number && steps.download-base.outputs.found_artifact == 'true' && github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id != 0
         with:
           issue-number: ${{ github.event.number }}
           body: ${{ steps.get-comment-body.outputs.body }}
