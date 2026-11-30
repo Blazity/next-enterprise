@@ -103,7 +103,7 @@
     "typescript": "^5.9.3",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.4",
-    "webpack": "5.99.9"
+    "webpack": "5.104.1"
   },
   "engines": {
     "node": "^22.22.0 || >=24.10.0"
