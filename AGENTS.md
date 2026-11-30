@@ -26,6 +26,7 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 
 - Import project files through the `@/` alias (`@/components/Button/Button`), not relative `../` paths.
 - Read environment variables through `env` from `env.mjs`, never `process.env` directly, so they stay validated.
+- To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/` and is listed under `patchedDependencies` in `pnpm-workspace.yaml`; commit both.
 
 ## Tools
 
