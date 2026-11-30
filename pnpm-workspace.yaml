@@ -10,3 +10,6 @@ allowBuilds:
 overrides:
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
+
+# Install only package versions published at least 7 days ago (in minutes).
+minimumReleaseAge: 10080
