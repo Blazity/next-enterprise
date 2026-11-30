@@ -32,6 +32,8 @@ jobs:
         run: pnpm run lint
       - name: Format check
         run: pnpm run prettier
+      - name: Type check
+        run: pnpm run typecheck
       - name: Unit & Integration tests
         run: pnpm run test
       - name: Smoke & Acceptance tests

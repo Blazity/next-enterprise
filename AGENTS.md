@@ -19,7 +19,7 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 
 ## Before review
 
-- `pnpm lint`, `pnpm prettier`, `pnpm exec tsc --noEmit`, `pnpm test` and `pnpm build` pass.
+- `pnpm lint`, `pnpm prettier`, `pnpm typecheck`, `pnpm test` and `pnpm build` pass. `pnpm typecheck` generates Next.js route types first, so it works on a fresh clone.
 - `pnpm e2e:headless` passes for changes to pages or routes.
 
 ## Conventions
