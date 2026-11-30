@@ -27,7 +27,7 @@ jobs:
       - name: Set up node
         uses: actions/setup-node@v3
         with:
-          node-version: "20.x"
+          node-version-file: .github/nodejs.version
 
       - name: "Install pnpm & dependencies"
         uses: pnpm/action-setup@v4
@@ -58,7 +58,7 @@ jobs:
       # Here's the first place where next-bundle-analysis' own script is used
       # This step pulls the raw bundle stats for the current bundle
       - name: Analyze bundle
-        run: node report-bundle-size.js
+        run: node report-bundle-size.mjs
 
       - name: Upload bundle
         uses: actions/upload-artifact@v4

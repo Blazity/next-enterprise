@@ -1,0 +1,15 @@
+# Dependency install scripts stay off unless a package needs one to work.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  core-js-pure: false
+  esbuild: false
+  postinstall-postinstall: false
+  protobufjs: false
+  sharp: false
+  unrs-resolver: false
+
+overrides:
+  "tmp@<=0.2.3": ">=0.2.4"
+  "@types/react": 19.3.3
+  "@types/react-dom": 19.3.0

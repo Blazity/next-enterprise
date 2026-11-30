@@ -1,15 +1,9 @@
 import { createEnv } from "@t3-oss/env-nextjs"
-import { z } from "zod"
 
+// Declare each variable the app reads in `server` or `client` with a zod schema, and map it in
+// `runtimeEnv`. See https://env.t3.gg/docs/nextjs
 export const env = createEnv({
-  server: {
-    ANALYZE: z
-      .enum(["true", "false"])
-      .optional()
-      .transform((value) => value === "true"),
-  },
+  server: {},
   client: {},
-  runtimeEnv: {
-    ANALYZE: process.env.ANALYZE,
-  },
+  runtimeEnv: {},
 })

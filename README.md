@@ -31,16 +31,16 @@ We encourage you to [visit our docs (docs.blazity.com)](https://docs.blazity.com
 ### Boilerplate
 With this template you will get all the boilerplate features included:
 
-* [Next.js 15](https://nextjs.org/) - Performance-optimized configuration using App Directory
+* [Next.js 16](https://nextjs.org/) - App Router with Turbopack, Cache Components and Partial Prefetching
 * [Tailwind CSS v4](https://tailwindcss.com/) - Utility-first CSS framework for efficient UI development
-* [ESlint 9](https://eslint.org/) and [Prettier](https://prettier.io/) - Code consistency and error prevention
+* [ESLint 9](https://eslint.org/) with `eslint-config-next` and [Prettier](https://prettier.io/) - Code consistency and error prevention
 * [Corepack](https://github.com/nodejs/corepack) & [pnpm](https://pnpm.io/) as the package manager - For project management without compromises 
 * [Strict TypeScript](https://www.typescriptlang.org/) - Enhanced type safety with carefully crafted config and [ts-reset](https://github.com/total-typescript/ts-reset) library
 * [GitHub Actions](https://github.com/features/actions) - Pre-configured workflows including bundle size and performance tracking
 * Perfect Lighthouse score - Optimized performance metrics
-* [Bundle analyzer](https://www.npmjs.com/package/@next/bundle-analyzer) - Monitor and manage bundle size during development
+* [Bundle analyzer](https://nextjs.org/docs/app/guides/package-bundling) - `pnpm analyze` opens the Turbopack bundle analyzer
 * Testing suite - [Vitest](https://vitest.dev), [React Testing Library](https://testing-library.com/react), and [Playwright](https://playwright.dev/) for comprehensive testing
-* [Storybook](https://storybook.js.org/) - Component development and documentation
+* [Storybook 10](https://storybook.js.org/) - Component development and documentation
 * Advanced testing - Smoke and acceptance testing capabilities
 * [Conventional commits](https://www.conventionalcommits.org/) - Standardized commit history management
 * [Observability](https://opentelemetry.io/) - Open Telemetry integration
@@ -53,6 +53,14 @@ With this template you will get all the boilerplate features included:
 * Component relationship tools - Graph for managing coupling and cohesion
 * [Semantic Release](https://github.com/semantic-release/semantic-release) - Automated changelog generation
 * [T3 Env](https://env.t3.gg/) - Streamlined environment variable management
+
+### AI coding agents
+
+The repository is set up for coding agents such as Claude Code, Codex and Cursor:
+
+* `AGENTS.md` - Project instructions, plus the block Next.js maintains that points agents at the docs bundled with the installed version (`node_modules/next/dist/docs/`). `CLAUDE.md` imports it.
+* `.mcp.json` - The [Next.js DevTools MCP server](https://nextjs.org/docs/app/guides/mcp), which gives agents the running dev server's routes, errors and compilation issues, and [Context7](https://context7.com/) for documentation of other libraries.
+* Storybook's MCP addon - Component documentation for agents while Storybook runs.
 
 ### Infrastructure & deployments
 
