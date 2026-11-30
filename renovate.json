@@ -10,7 +10,8 @@
     }
   ],
   "vulnerabilityAlerts": {
-    "enabled": true
+    "enabled": true,
+    "minimumReleaseAge": "7 days"
   },
   "osvVulnerabilityAlerts": true
 }
