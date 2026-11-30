@@ -12,6 +12,12 @@ export default defineConfig([
   ...storybook.configs["flat/recommended"],
   {
     rules: {
+      // eslint-plugin-import rules that TypeScript does not already check. The plugin is registered by
+      // eslint-config-next; its recommended rules for unresolved and missing imports are left to TypeScript.
+      "import/export": "error",
+      "import/no-duplicates": "warn",
+      "import/no-named-as-default": "warn",
+      "@typescript-eslint/no-unused-expressions": "error",
       "@typescript-eslint/no-unused-vars": [
         "warn",
         {
