@@ -102,7 +102,7 @@
     "typed-query-selector": "^2.12.1",
     "typescript": "^5.9.3",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.2.4",
+    "vitest": "^4.0.0",
     "webpack": "5.104.1"
   },
   "engines": {
