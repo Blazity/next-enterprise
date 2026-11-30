@@ -1,4 +1,30 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+/* Colours and type follow blazity.com. */
+@theme {
+  --font-heading: var(--font-manrope), Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f2f4f6;
+  --color-neutral-200: #e6e8eb;
+  --color-neutral-300: #d2d6da;
+  --color-neutral-400: #b9bdc3;
+  --color-neutral-500: #9ea3aa;
+  --color-neutral-600: #7f858d;
+  --color-neutral-700: #5f666f;
+  --color-neutral-800: #3e444c;
+  --color-neutral-900: #181b20;
+  --color-neutral-950: #121418;
+
+  --color-cta: #bbed80;
+  --color-accent: #fd6027;
+  --color-accent-50: #ffefe9;
+  --color-accent-100: #ffdfd4;
+  --color-mariner: #3c43e7;
+  --color-vibe: #ffc800;
+}
 
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
@@ -14,6 +40,6 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-neutral-200, currentColor);
   }
 }

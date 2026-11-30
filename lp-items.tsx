@@ -1,7 +1,7 @@
 export const LP_GRID_ITEMS = [
   {
-    title: "Next.js",
-    description: "Fast by default, with config optimized for performance.",
+    title: "Next.js 16",
+    description: "App Router with Turbopack, Cache Components and Partial Prefetching.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -40,7 +40,7 @@ export const LP_GRID_ITEMS = [
     ),
   },
   {
-    title: "ESlint & Prettier",
+    title: "ESLint & Prettier",
     description: "For clean, consistent, and error-free code.",
     icon: (
       <svg
@@ -76,8 +76,8 @@ export const LP_GRID_ITEMS = [
     ),
   },
   {
-    title: "Bundle analyzer plugin",
-    description: "Keep an eye on your bundle size.",
+    title: "Bundle analyzer",
+    description: "Inspect bundles with the Turbopack analyzer and compare sizes on every pull request.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -354,8 +354,8 @@ export const LP_GRID_ITEMS = [
     ),
   },
   {
-    title: "Automated ChatGPT Code Reviews",
-    description: "Stay on the cutting edge with AI-powered code reviews!",
+    title: "Ready for coding agents",
+    description: "AGENTS.md with version-matched Next.js docs, plus the Next.js MCP server and Context7.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
