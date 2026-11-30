@@ -4,12 +4,9 @@ allowBuilds:
   "@swc/core": false
   core-js-pure: false
   esbuild: false
-  postinstall-postinstall: false
-  protobufjs: false
   sharp: false
   unrs-resolver: false
 
 overrides:
-  "tmp@<0.2.7": ">=0.2.7"
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
