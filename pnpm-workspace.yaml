@@ -10,6 +10,6 @@ allowBuilds:
   unrs-resolver: false
 
 overrides:
-  "tmp@<=0.2.3": ">=0.2.4"
+  "tmp@<0.2.7": ">=0.2.7"
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
