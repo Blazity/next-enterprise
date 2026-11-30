@@ -267,7 +267,7 @@ importers:
         version: 4.17.23
       next:
         specifier: 16.4.6
-        version: 16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.58.2)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.65.1)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -309,8 +309,8 @@ importers:
         specifier: 1.40.0
         version: 1.40.0
       '@playwright/test':
-        specifier: ^1.58.2
-        version: 1.58.2
+        specifier: ^1.65.1
+        version: 1.65.1
       '@storybook/addon-docs':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))
@@ -322,7 +322,7 @@ importers:
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))(typescript@5.9.3)
       '@storybook/nextjs':
         specifier: ^10.6.9
-        version: 10.6.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(esbuild@0.27.4)(next@16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.58.2)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))(supports-color@8.1.1)(type-fest@4.41.0)(typescript@5.9.3)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))
+        version: 10.6.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(esbuild@0.27.4)(next@16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.65.1)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))(supports-color@8.1.1)(type-fest@4.41.0)(typescript@5.9.3)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))
       '@storybook/test-runner':
         specifier: ^0.26.1
         version: 0.26.1(@swc/helpers@0.5.23)(@types/node@22.19.15)(debug@4.4.3(supports-color@8.1.1))(esbuild-register@3.6.0(esbuild@0.27.4)(supports-color@8.1.1))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))(supports-color@8.1.1)
@@ -2304,9 +2304,9 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@playwright/test@1.58.2':
-    resolution: {integrity: sha512-akea+6bHYBBfA9uQqSYmlJXn61cTa+jbO87xVLCWbTqbWadRVmhxlXATaOjOgcBaWU4ePo0wB41KMFv3o35IXA==}
-    engines: {node: '>=18'}
+  '@playwright/test@1.65.1':
+    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+    engines: {node: '>=20'}
     hasBin: true
 
   '@pmmmwh/react-refresh-webpack-plugin@0.5.17':
@@ -5454,11 +5454,6 @@ packages:
   fs.realpath@1.0.0:
     resolution: {integrity: sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==}
 
-  fsevents@2.3.2:
-    resolution: {integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==}
-    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
-    os: [darwin]
-
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -7155,14 +7150,14 @@ packages:
     resolution: {integrity: sha512-Ie9z/WINcxxLp27BKOCHGde4ITq9UklYKDzVo1nhk5sqGEXU3FpkwP5GM2voTGJkGd9B3Otl+Q4uwSOeSUtOBA==}
     engines: {node: '>=14.16'}
 
-  playwright-core@1.58.2:
-    resolution: {integrity: sha512-yZkEtftgwS8CsfYo7nm0KE8jsvm6i/PTgVtB8DL726wNf6H2IMsDuxCpJj59KDaxCtSnrWan2AeDqM7JBaultg==}
-    engines: {node: '>=18'}
+  playwright-core@1.65.1:
+    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+    engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.58.2:
-    resolution: {integrity: sha512-vA30H8Nvkq/cPBnNw4Q8TWz1EJyqgpuinBcHET0YVJVFldr8JDNiU9LaWAE1KqSkRYazuaBhTpB5ZzShOezQ6A==}
-    engines: {node: '>=18'}
+  playwright@1.65.1:
+    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+    engines: {node: '>=20'}
     hasBin: true
 
   possible-typed-array-names@1.1.0:
@@ -10818,9 +10813,9 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@playwright/test@1.58.2':
+  '@playwright/test@1.65.1':
     dependencies:
-      playwright: 1.58.2
+      playwright: 1.65.1
 
   '@pmmmwh/react-refresh-webpack-plugin@0.5.17(react-refresh@0.14.2)(type-fest@4.41.0)(webpack-hot-middleware@2.26.1)(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))':
     dependencies:
@@ -11711,7 +11706,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/nextjs@10.6.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(esbuild@0.27.4)(next@16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.58.2)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))(supports-color@8.1.1)(type-fest@4.41.0)(typescript@5.9.3)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))':
+  '@storybook/nextjs@10.6.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(esbuild@0.27.4)(next@16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.65.1)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1))(supports-color@8.1.1)(type-fest@4.41.0)(typescript@5.9.3)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))':
     dependencies:
       '@babel/core': 7.29.0(supports-color@8.1.1)
       '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@7.29.0(supports-color@8.1.1))
@@ -11734,7 +11729,7 @@ snapshots:
       babel-loader: 9.2.1(@babel/core@7.29.0(supports-color@8.1.1))(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))
       css-loader: 6.11.0(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))
       loader-utils: 3.3.1
-      next: 16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.58.2)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.65.1)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       node-polyfill-webpack-plugin: 2.0.1(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))
       postcss: 8.5.23
       postcss-loader: 8.2.1(postcss@8.5.23)(typescript@5.9.3)(webpack@5.99.9(@swc/core@1.15.18(@swc/helpers@0.5.23))(esbuild@0.27.4)(uglify-js@3.19.3))
@@ -11854,8 +11849,8 @@ snapshots:
       jest-serializer-html: 7.1.0
       jest-watch-typeahead: 3.0.1(jest@30.5.2(@types/node@22.19.15)(esbuild-register@3.6.0(esbuild@0.27.4)(supports-color@8.1.1))(supports-color@8.1.1))
       nyc: 15.1.0(supports-color@8.1.1)
-      playwright: 1.58.2
-      playwright-core: 1.58.2
+      playwright: 1.65.1
+      playwright-core: 1.65.1
       rimraf: 3.0.2
       storybook: 10.6.9(@types/react@19.3.3)(prettier@3.8.1)(react@19.3.1)
       uuid: 8.3.2
@@ -14334,9 +14329,6 @@ snapshots:
 
   fs.realpath@1.0.0: {}
 
-  fsevents@2.3.2:
-    optional: true
-
   fsevents@2.3.3:
     optional: true
 
@@ -15742,7 +15734,7 @@ snapshots:
 
   nerf-dart@1.0.0: {}
 
-  next@16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.58.2)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.4.6(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.7.0)(@playwright/test@1.65.1)(@types/node@22.19.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.4.6
       '@swc/helpers': 0.5.23
@@ -15762,7 +15754,7 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 16.4.6
       '@next/swc-win32-x64-msvc': 16.4.6
       '@opentelemetry/api': 1.7.0
-      '@playwright/test': 1.58.2
+      '@playwright/test': 1.65.1
       sharp: 0.35.6(@types/node@22.19.15)
     transitivePeerDependencies:
       - '@babel/core'
@@ -16257,13 +16249,11 @@ snapshots:
     dependencies:
       find-up: 6.3.0
 
-  playwright-core@1.58.2: {}
+  playwright-core@1.65.1: {}
 
-  playwright@1.58.2:
+  playwright@1.65.1:
     dependencies:
-      playwright-core: 1.58.2
-    optionalDependencies:
-      fsevents: 2.3.2
+      playwright-core: 1.65.1
 
   possible-typed-array-names@1.1.0: {}
 
