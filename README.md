@@ -49,7 +49,6 @@ With this template you will get all the boilerplate features included:
 * [Radix UI](https://www.radix-ui.com/) - Headless components for customization
 * [CVA](http://cva.style/) (Class Variance Authority) - Consistent design system creation
 * [Renovate BOT](https://www.whitesourcesoftware.com/free-developer-tools/renovate) - Automated dependency and security updates
-* [Patch-package](https://www.npmjs.com/package/patch-package) - External dependency fixes without compromises
 * Component relationship tools - Graph for managing coupling and cohesion
 * [Semantic Release](https://github.com/semantic-release/semantic-release) - Automated changelog generation
 * [T3 Env](https://env.t3.gg/) - Streamlined environment variable management
