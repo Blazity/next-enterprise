@@ -4,25 +4,26 @@ import { twMerge } from "tailwind-merge"
 
 const button = cva(
   [
-    "justify-center",
     "inline-flex",
     "items-center",
-    "rounded-xl",
-    "text-center",
+    "justify-center",
+    "rounded-full",
     "border",
-    "border-blue-400",
+    "text-center",
+    "font-mono",
+    "uppercase",
+    "tracking-wide",
     "transition-colors",
-    "delay-50",
   ],
   {
     variants: {
       intent: {
-        primary: ["bg-blue-400", "text-white", "hover:enabled:bg-blue-700"],
-        secondary: ["bg-transparent", "text-blue-400", "hover:enabled:bg-blue-400", "hover:enabled:text-white"],
+        primary: ["border-cta", "bg-cta", "text-neutral-900", "hover:border-white", "hover:bg-white"],
+        secondary: ["border-neutral-400", "bg-transparent", "text-white", "hover:border-white", "hover:bg-white/10"],
       },
       size: {
-        sm: ["min-w-20", "h-full", "min-h-10", "text-sm", "py-1.5", "px-4"],
-        lg: ["min-w-32", "h-full", "min-h-12", "text-lg", "py-2.5", "px-6"],
+        sm: ["min-w-20", "min-h-10", "text-sm", "py-2", "px-5"],
+        lg: ["min-w-32", "min-h-14", "text-base", "py-3", "px-6"],
       },
       underline: { true: ["underline"], false: [] },
     },

@@ -1,7 +1,9 @@
 import { Metadata } from "next"
+import Image from "next/image"
 import { Button } from "@/components/Button/Button"
 
 import { LP_GRID_ITEMS } from "@/lp-items"
+import logo from "@/public/blazity-logo.svg"
 
 export const metadata: Metadata = {
   title: "Next.js Enterprise Boilerplate",
@@ -20,42 +22,67 @@ export const metadata: Metadata = {
   },
 }
 
+const REPOSITORY_URL = "https://github.com/Blazity/next-enterprise"
+const DEPLOY_URL = "https://vercel.com/new/git/external?repository-url=https://github.com/Blazity/next-enterprise"
+
 export default function Web() {
   return (
     <>
-      <section className="bg-white dark:bg-gray-900">
-        <div className="mx-auto grid max-w-(--breakpoint-xl) px-4 py-8 text-center lg:py-16">
-          <div className="mx-auto place-self-center">
-            <h1 className="mb-4 max-w-2xl text-4xl leading-none font-extrabold tracking-tight md:text-5xl xl:text-6xl dark:text-white">
-              Next.js Enterprise Boilerplate
-            </h1>
-            <p className="mb-6 max-w-2xl font-light text-gray-500 md:text-lg lg:mb-8 lg:text-xl dark:text-gray-400">
-              Jumpstart your enterprise project with our feature-packed, high-performance Next.js boilerplate!
-              Experience rapid UI development, AI-powered code reviews, and an extensive suite of tools for a smooth and
-              enjoyable development process.
-            </p>
-            <Button href="https://github.com/Blazity/next-enterprise" className="mr-3">
-              Get started
+      <header className="bg-neutral-900">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+          <a href="https://blazity.com" aria-label="Blazity">
+            <Image src={logo} alt="Blazity" priority className="h-9 w-auto" />
+          </a>
+          <nav className="flex items-center gap-6">
+            <a href="https://docs.blazity.com" className="hover:text-cta hidden text-white sm:inline">
+              Docs
+            </a>
+            <a href={REPOSITORY_URL} className="hover:text-cta hidden text-white sm:inline">
+              GitHub
+            </a>
+            <Button href={DEPLOY_URL} size="sm">
+              Deploy now
             </Button>
-            <Button
-              href="https://vercel.com/new/git/external?repository-url=https://github.com/Blazity/next-enterprise"
-              intent="secondary"
-            >
-              Deploy Now
+          </nav>
+        </div>
+      </header>
+
+      <section className="bg-neutral-950 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+          <div className="flex flex-wrap gap-4 font-mono text-sm uppercase">
+            <span className="border border-white px-2 py-1">Next.js 16</span>
+            <span className="border-accent border px-2 py-1">Open source</span>
+          </div>
+          <h1 className="font-heading mt-8 max-w-3xl text-5xl leading-tight font-medium tracking-tight md:text-6xl">
+            Next.js Enterprise <span className="text-accent">Boilerplate</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-200">
+            A production-ready Next.js starter with strict TypeScript, testing at every level, CI checks on every pull
+            request, and a setup that coding agents can work in from the first commit.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Button href={REPOSITORY_URL}>Get started</Button>
+            <Button href={DEPLOY_URL} intent="secondary">
+              Deploy now
             </Button>
           </div>
         </div>
       </section>
-      <section className="bg-white dark:bg-gray-900">
-        <div className="mx-auto max-w-(--breakpoint-xl) px-4 py-8 sm:py-16 lg:px-6">
-          <div className="justify-center space-y-8 md:grid md:grid-cols-2 md:gap-12 md:space-y-0 lg:grid-cols-3">
+
+      <section>
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+          <p className="font-mono text-sm text-neutral-700 uppercase">What&apos;s included</p>
+          <h2 className="font-heading mt-4 max-w-2xl text-4xl font-medium tracking-tight">
+            Everything a team needs to ship and keep shipping
+          </h2>
+          <div className="mt-12 grid gap-px overflow-hidden border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-3">
             {LP_GRID_ITEMS.map((singleItem) => (
-              <div key={singleItem.title} className="flex flex-col items-center justify-center text-center">
-                <div className="bg-primary-100 dark:bg-primary-900 mb-4 flex size-10 items-center justify-center rounded-full p-1.5 text-blue-700 lg:size-12">
+              <div key={singleItem.title} className="flex flex-col gap-3 bg-white p-8">
+                <div className="bg-accent-50 text-accent flex size-11 items-center justify-center">
                   {singleItem.icon}
                 </div>
-                <h3 className="mb-2 text-xl font-bold dark:text-white">{singleItem.title}</h3>
-                <p className="text-gray-500 dark:text-gray-400">{singleItem.description}</p>
+                <h3 className="font-heading text-xl font-semibold">{singleItem.title}</h3>
+                <p className="text-neutral-700">{singleItem.description}</p>
               </div>
             ))}
           </div>

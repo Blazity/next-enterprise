@@ -16,7 +16,7 @@ describe("Button", () => {
     )
     const link = container.querySelector("a")
     expect(link).toHaveClass("bg-transparent")
-    expect(link).toHaveClass("text-blue-400")
+    expect(link).toHaveClass("border-neutral-400")
   })
 
   it("applies correct size classes", () => {
