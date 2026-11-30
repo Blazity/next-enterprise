@@ -82,7 +82,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
     "@vitest/ui": "^3.2.4",
-    "all-contributors-cli": "^6.26.1",
+    "all-contributors-cli": "^7.0.3",
     "cross-env": "^7.0.3",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
@@ -106,7 +106,7 @@
     "webpack": "5.99.9"
   },
   "engines": {
-    "node": "^22.14.0 || >=24.10.0"
+    "node": "^22.22.0 || >=24.10.0"
   },
   "packageManager": "pnpm@12.23.0"
 }
