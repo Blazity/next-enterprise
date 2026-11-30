@@ -1,53 +1,16 @@
+
+import { defineConfig, globalIgnores } from "eslint/config"
+import nextVitals from "eslint-config-next/core-web-vitals"
+import nextTs from "eslint-config-next/typescript"
+import prettier from "eslint-config-prettier/flat"
+import storybook from "eslint-plugin-storybook"
 import * as fs from "fs"
 
-// https://github.com/francoismassart/eslint-plugin-tailwindcss/pull/381
-// import eslintPluginTailwindcss from "eslint-plugin-tailwindcss"
-import eslintPluginImport from "eslint-plugin-import"
-import eslintPluginNext from "@next/eslint-plugin-next"
-import eslintPluginStorybook from "eslint-plugin-storybook"
-import typescriptEslint from "typescript-eslint"
-
-const eslintIgnore = [
-  ".git/",
-  ".next/",
-  "node_modules/",
-  "dist/",
-  "build/",
-  "coverage/",
-  "*.min.js",
-  "*.config.js",
-  "*.d.ts",
-]
-
-const config = typescriptEslint.config(
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  ...storybook.configs["flat/recommended"],
   {
-    ignores: eslintIgnore,
-  },
-  ...eslintPluginStorybook.configs["flat/recommended"],
-  //  https://github.com/francoismassart/eslint-plugin-tailwindcss/pull/381
-  // ...eslintPluginTailwindcss.configs["flat/recommended"],
-  typescriptEslint.configs.recommended,
-  eslintPluginImport.flatConfigs.recommended,
-  {
-    plugins: {
-      "@next/next": eslintPluginNext,
-    },
-    rules: {
-      ...eslintPluginNext.configs.recommended.rules,
-      ...eslintPluginNext.configs["core-web-vitals"].rules,
-    },
-  },
-  {
-    settings: {
-      tailwindcss: {
-        callees: ["classnames", "clsx", "ctl", "cn", "cva"],
-      },
-
-      "import/resolver": {
-        typescript: true,
-        node: true,
-      },
-    },
     rules: {
       "@typescript-eslint/no-unused-vars": [
         "warn",
@@ -77,10 +40,6 @@ const config = typescriptEslint.config(
               group: "internal",
             },
             {
-              pattern: "theme",
-              group: "internal",
-            },
-            {
               pattern: "public/**",
               group: "internal",
               position: "after",
@@ -94,8 +53,22 @@ const config = typescriptEslint.config(
         },
       ],
     },
-  }
-)
+  },
+  // Turns off stylistic rules that Prettier owns. Keep it last.
+  prettier,
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    // Project output:
+    "coverage/**",
+    "storybook-static/**",
+    "playwright-report/**",
+    "test-results/**",
+  ]),
+])
 
 function getDirectoriesToSort() {
   const ignoredSortingDirectories = [".git", ".next", ".vscode", "node_modules"]
@@ -104,5 +77,3 @@ function getDirectoriesToSort() {
     .filter((file) => fs.statSync(process.cwd() + "/" + file).isDirectory())
     .filter((f) => !ignoredSortingDirectories.includes(f))
 }
-
-export default config

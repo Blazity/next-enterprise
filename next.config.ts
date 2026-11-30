@@ -1,10 +1,12 @@
-import withBundleAnalyzer from "@next/bundle-analyzer"
 import { type NextConfig } from "next"
 
-import { env } from "./env.mjs"
+// Importing env validates environment variables at build and start time.
+import "./env.mjs"
 
 const config: NextConfig = {
   reactStrictMode: true,
+  cacheComponents: true,
+  partialPrefetching: true,
   logging: {
     fetches: {
       fullUrl: true,
@@ -18,4 +20,4 @@ const config: NextConfig = {
   ],
 }
 
-export default env.ANALYZE ? withBundleAnalyzer({ enabled: env.ANALYZE })(config) : config
+export default config
