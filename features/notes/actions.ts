@@ -25,6 +25,8 @@ export const createNote = actionClient.inputSchema(createNoteSchema).action(asyn
 const deleteNoteSchema = z.object({ id: z.uuid() })
 
 export const deleteNote = actionClient.inputSchema(deleteNoteSchema).action(async ({ parsedInput }) => {
-  if (!removeNote(parsedInput.id)) throw new ActionError("This note no longer exists.")
+  const removed = removeNote(parsedInput.id)
+  // Refresh the list either way: a note already deleted elsewhere should disappear from this view too.
   updateTag(NOTES_TAG)
+  if (!removed) throw new ActionError("This note no longer exists.")
 })
