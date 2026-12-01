@@ -53,6 +53,18 @@ With this template you will get all the boilerplate features included:
 * [Semantic Release](https://github.com/semantic-release/semantic-release) - Automated changelog generation
 * [T3 Env](https://env.t3.gg/) - Streamlined environment variable management
 
+### Conventions, enforced by lint
+
+The starter takes one approach to each common task and checks it with ESLint, so people and coding agents write code the same way:
+
+* **Feature folders** - each feature lives in `features/<name>/` with its server actions, cached queries, cache tags and components side by side, and is imported only through its `index.ts`. `pnpm gen feature <name>` scaffolds a new one; `features/notes` is a working example.
+* **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`.
+* **Images** - one `Img` component wraps `next/image` and requires `sizes`; plain `<img>` and CSS background photos are lint errors.
+* **Styling** - `cn()` for computed class names and theme colours only.
+* **Boundaries** - no `../` imports, shared code never depends on a feature, and environment variables are read only through `env.mjs`.
+
+`pnpm lint` fails on warnings as well as errors. See `AGENTS.md` for the full list.
+
 ### AI coding agents
 
 The repository is set up for coding agents such as Claude Code, Codex and Cursor:

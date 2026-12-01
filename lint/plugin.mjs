@@ -1,0 +1,153 @@
+// Project-specific lint rules. Each message says what to do instead, so a coding agent can fix the
+// problem from the lint output alone.
+
+const SERVER_ACTIONS_FILE = /(^|\/)features\/[^/]+\/actions\.ts$/
+// An arbitrary colour value in a Tailwind class, for example `bg-[#ff0000]` or `text-[#fff]/50`.
+const HEX_COLOR_CLASS = /(^|[\s"'`:])[\w-]+-\[#[0-9a-fA-F]{3,8}\]/
+
+function isUseServer(statement) {
+  return statement.type === "ExpressionStatement" && statement.directive === "use server"
+}
+
+/** Server actions live only in `features/<name>/actions.ts`, built with `actionClient`. */
+const useServerLocation = {
+  meta: {
+    type: "problem",
+    messages: {
+      wrongFile:
+        "Put server actions in features/<name>/actions.ts and build them with actionClient from @/lib/safe-action. " +
+        '"use server" is not allowed in other files.',
+      inline:
+        'Do not mark single functions with "use server". Add the action to features/<name>/actions.ts and build it with actionClient.',
+    },
+    schema: [],
+  },
+  create(context) {
+    const allowedFile = SERVER_ACTIONS_FILE.test(context.filename.replaceAll("\\", "/"))
+    const checkFunctionBody = (node) => {
+      const statements = node.body?.type === "BlockStatement" ? node.body.body : []
+      for (const statement of statements) {
+        if (isUseServer(statement)) context.report({ node: statement, messageId: "inline" })
+      }
+    }
+    return {
+      Program(node) {
+        if (allowedFile) return
+        for (const statement of node.body) {
+          if (isUseServer(statement)) context.report({ node: statement, messageId: "wrongFile" })
+        }
+      },
+      FunctionDeclaration: checkFunctionBody,
+      FunctionExpression: checkFunctionBody,
+      ArrowFunctionExpression: checkFunctionBody,
+    }
+  },
+}
+
+/** Class names built with template literals hide conflicts that `cn()` resolves. */
+const noClassNameTemplate = {
+  meta: {
+    type: "problem",
+    messages: {
+      useCn: 'Build the class name with cn() from @/lib/cn, for example cn("px-4", isActive && "bg-neutral-900").',
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      JSXAttribute(node) {
+        if (node.name?.name !== "className") return
+        const expression = node.value?.type === "JSXExpressionContainer" ? node.value.expression : null
+        if (expression?.type === "TemplateLiteral" && expression.expressions.length > 0) {
+          context.report({ node: node.value, messageId: "useCn" })
+        }
+      },
+    }
+  },
+}
+
+/** Every image goes through the Img component, which requires `sizes` and uses the optimizer. */
+const noRawImg = {
+  meta: {
+    type: "problem",
+    messages: {
+      useImg:
+        'Render images with <Img> from @/components/Img/Img and pass sizes. For an image the optimizer cannot handle, pass native="generated" | "external" | "vector".',
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      JSXOpeningElement(node) {
+        if (node.name?.type === "JSXIdentifier" && node.name.name === "img") {
+          context.report({ node, messageId: "useImg" })
+        }
+      },
+    }
+  },
+}
+
+/** A photo set as a CSS background skips image optimization and loads at full size. */
+const noBackgroundImage = {
+  meta: {
+    type: "problem",
+    messages: {
+      useImgFill:
+        "Draw photos with <Img fill sizes=...> inside a relatively positioned element instead of a CSS background, so they are optimized. Gradients belong in Tailwind classes.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      JSXAttribute(node) {
+        if (node.name?.name !== "style" || node.value?.type !== "JSXExpressionContainer") return
+        const style = node.value.expression
+        if (style?.type !== "ObjectExpression") return
+        for (const property of style.properties) {
+          if (property.type !== "Property") continue
+          const key =
+            property.key.type === "Identifier" ? property.key.name : property.key.type === "Literal" ? property.key.value : null
+          if (key === "backgroundImage") context.report({ node: property, messageId: "useImgFill" })
+        }
+      },
+    }
+  },
+}
+
+/** Colours come from the theme tokens in styles/tailwind.css, not from arbitrary hex values. */
+const noHexColorClass = {
+  meta: {
+    type: "problem",
+    messages: {
+      useToken:
+        "Use a colour from the theme (for example bg-neutral-900, text-accent). If the colour is missing, add it to @theme in styles/tailwind.css instead of using a hex value.",
+    },
+    schema: [],
+  },
+  create(context) {
+    const check = (node, text) => {
+      if (typeof text === "string" && HEX_COLOR_CLASS.test(text)) context.report({ node, messageId: "useToken" })
+    }
+    return {
+      Literal(node) {
+        check(node, node.value)
+      },
+      TemplateElement(node) {
+        check(node, node.value.cooked)
+      },
+    }
+  },
+}
+
+const plugin = {
+  meta: { name: "project" },
+  rules: {
+    "use-server-location": useServerLocation,
+    "no-classname-template": noClassNameTemplate,
+    "no-raw-img": noRawImg,
+    "no-background-image": noBackgroundImage,
+    "no-hex-color-class": noHexColorClass,
+  },
+}
+
+export default plugin
