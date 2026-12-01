@@ -4,6 +4,8 @@
 const SERVER_ACTIONS_FILE = /(^|\/)features\/[^/]+\/actions\.ts$/
 // An arbitrary colour value in a Tailwind class, for example `bg-[#ff0000]` or `text-[#fff]/50`.
 const HEX_COLOR_CLASS = /(^|[\s"'`:])[\w-]+-\[#[0-9a-fA-F]{3,8}\]/
+// A Tailwind class that sets a background image from a URL, for example `bg-[url(/team.jpg)]`.
+const URL_BACKGROUND_CLASS = /(^|[\s"'`:])bg-\[url\(/
 
 function isUseServer(statement) {
   return statement.type === "ExpressionStatement" && statement.directive === "use server"
@@ -87,7 +89,7 @@ const noRawImg = {
   },
 }
 
-/** A photo set as a CSS background skips image optimization and loads at full size. */
+/** A photo set as a CSS background (inline style or Tailwind class) skips image optimization and loads at full size. */
 const noBackgroundImage = {
   meta: {
     type: "problem",
@@ -98,7 +100,16 @@ const noBackgroundImage = {
     schema: [],
   },
   create(context) {
+    const checkClassText = (node, text) => {
+      if (typeof text === "string" && URL_BACKGROUND_CLASS.test(text)) context.report({ node, messageId: "useImgFill" })
+    }
     return {
+      Literal(node) {
+        checkClassText(node, node.value)
+      },
+      TemplateElement(node) {
+        checkClassText(node, node.value.cooked)
+      },
       JSXAttribute(node) {
         if (node.name?.name !== "style" || node.value?.type !== "JSXExpressionContainer") return
         const style = node.value.expression
@@ -106,7 +117,11 @@ const noBackgroundImage = {
         for (const property of style.properties) {
           if (property.type !== "Property") continue
           const key =
-            property.key.type === "Identifier" ? property.key.name : property.key.type === "Literal" ? property.key.value : null
+            property.key.type === "Identifier"
+              ? property.key.name
+              : property.key.type === "Literal"
+                ? property.key.value
+                : null
           if (key === "backgroundImage") context.report({ node: property, messageId: "useImgFill" })
         }
       },
