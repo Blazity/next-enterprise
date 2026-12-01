@@ -28,8 +28,9 @@ export function CreateNoteForm() {
         <input
           id="note-title"
           name="title"
-          // Locked while saving, so the reset on success cannot erase text typed in the meantime.
-          disabled={isPending}
+          // Read-only while saving, so the reset on success cannot erase text typed in the meantime. readOnly
+          // (unlike disabled) keeps focus in the field after submitting with Enter.
+          readOnly={isPending}
           aria-invalid={titleErrors ? true : undefined}
           aria-describedby={titleErrors ? "note-title-error" : undefined}
           className="flex-1 border border-neutral-300 bg-white px-3 py-2"

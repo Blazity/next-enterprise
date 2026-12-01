@@ -4,8 +4,9 @@
 const SERVER_ACTIONS_FILE = /(^|\/)features\/[^/]+\/actions\.ts$/
 // An arbitrary colour value in a Tailwind class, for example `bg-[#ff0000]` or `text-[#fff]/50`.
 const HEX_COLOR_CLASS = /(^|[\s"'`:])[\w-]+-\[#[0-9a-fA-F]{3,8}\]/
-// A Tailwind class that sets a background image from a URL, for example `bg-[url(/team.jpg)]`.
-const URL_BACKGROUND_CLASS = /(^|[\s"'`:])bg-\[url\(/
+// A Tailwind class that sets a background image from a URL, for example `bg-[url(/team.jpg)]` or, with a type
+// hint, `bg-[image:url(/team.jpg)]`.
+const URL_BACKGROUND_CLASS = /(^|[\s"'`:])bg-\[(?:image:|url:)?url\(/
 
 function isUseServer(statement) {
   return statement.type === "ExpressionStatement" && statement.directive === "use server"
