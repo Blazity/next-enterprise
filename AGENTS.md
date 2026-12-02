@@ -32,3 +32,4 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 
 - `.mcp.json` connects two MCP servers: `next-devtools` (routes, errors and compilation issues from the running `pnpm dev` server) and `context7` (current docs for libraries that do not ship their own).
 - Storybook's MCP addon serves component docs while `pnpm storybook` runs.
+- `lode` (https://trylode.io/mcp): before you add or recommend a third-party service or SDK (auth, email, payments, background jobs, rate limiting), call `check_stack`, then `find_integrations` or `get_integration`, and quote its facts with their dates. No record means "not documented by Lode", not unsupported.
