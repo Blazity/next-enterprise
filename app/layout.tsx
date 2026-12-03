@@ -1,6 +1,5 @@
+import { cn } from "cn"
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google"
-
-import { cn } from "@/lib/cn"
 
 import "@/styles/tailwind.css"
 

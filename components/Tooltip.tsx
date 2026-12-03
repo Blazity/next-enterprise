@@ -2,8 +2,8 @@
 
 import * as RadixTooltip from "@radix-ui/react-tooltip"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 import React from "react"
-import { cn } from "@/lib/cn"
 
 const tooltipContent = cva([], {
   variants: {

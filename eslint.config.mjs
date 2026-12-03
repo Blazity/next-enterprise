@@ -15,7 +15,7 @@ const IMG_COMPONENT = "components/Img.tsx"
 
 const PARENT_DIRECTORY = {
   group: ["../*"],
-  message: "Import project files through the @/ alias, for example @/lib/cn. Inside a feature, import its files with ./.",
+  message: "Import project files through the @/ alias, for example @/lib/safe-action. Inside a feature, import its files with ./.",
 }
 const FEATURE_INTERNALS = {
   group: ["@/features/*/*"],

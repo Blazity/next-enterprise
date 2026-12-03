@@ -52,7 +52,7 @@ const noClassNameTemplate = {
   meta: {
     type: "problem",
     messages: {
-      useCn: 'Build the class name with cn() from @/lib/cn, for example cn("px-4", isActive && "bg-neutral-900").',
+      useCn: 'Build the class name with cn() from the cn package (import { cn } from "cn"), for example cn("px-4", isActive && "bg-neutral-900").',
     },
     schema: [],
   },
