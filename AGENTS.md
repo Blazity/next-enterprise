@@ -45,6 +45,7 @@ ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on
 - Build class names from more than one string with `cn()` from the `cn` package (`import { cn } from "cn"`), not template literals.
 - Use theme colours (`styles/tailwind.css`, `@theme`), not hex values in classes.
 - Await or handle every promise.
+- No timers (`setTimeout`, `setInterval`, `requestAnimationFrame`, `requestIdleCallback`) in `app/` or `features/`. Derive state during render, use `useTransition`, `useOptimistic` or `useDeferredValue`, and CSS for visual delays; a feature that truly needs a timer uses a named hook from `lib/`.
 - Fix a lint error in the code. Inline `eslint-disable` comments have no effect; an exception is a block in `eslint.config.mjs` for the files that need it, with the reason.
 - Leave no TODO, FIXME, HACK or workaround notes. Fix the cause in the same change or track it as an issue; a comment only says why the code is as it is.
 - To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/`, is listed under `patchedDependencies` in `pnpm-workspace.yaml` and is recorded in `pnpm-lock.yaml`; commit all three.
