@@ -69,13 +69,13 @@ const noClassNameTemplate = {
   },
 }
 
-/** Every image goes through the Img component, which requires `sizes` and uses the optimizer. */
+/** Every image goes through the Img component, which renders next/image unless `native` gives a reason not to. */
 const noRawImg = {
   meta: {
     type: "problem",
     messages: {
       useImg:
-        'Render images with <Img> from @/components/Img and pass sizes. For an image the optimizer cannot handle, pass native="generated" | "external" | "vector".',
+        'Render images with <Img> from @/components/Img (same props as next/image). For an image the optimizer cannot handle, pass native="generated" | "external" | "vector".',
     },
     schema: [],
   },

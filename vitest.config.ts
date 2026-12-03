@@ -7,8 +7,9 @@ export default defineConfig({
   plugins: [tsconfigPaths(), react()],
   resolve: {
     alias: {
-      // Server modules import "server-only", which throws outside a server bundle. Tests run server code
-      // directly, so they get the package's empty server build instead.
+      // Server modules import "server-only", which throws outside React's server build. The package maps the
+      // "react-server" export condition to this empty file; tests load the same file so they can run server
+      // modules directly. Next.js does not document unit-testing such modules.
       "server-only": fileURLToPath(new URL("./node_modules/server-only/empty.js", import.meta.url)),
     },
   },
