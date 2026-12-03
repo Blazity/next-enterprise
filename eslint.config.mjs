@@ -31,6 +31,14 @@ const SHARED_TO_FEATURE = {
   message:
     "Shared code in components/ and lib/ must not depend on a feature. Pass what it needs as props or arguments, or move the code into the feature.",
 }
+const ENV_MESSAGE = "Read environment variables through `env` from env.mjs, where each one is declared and validated."
+const ENV_PROPERTY = { object: "process", property: "env", message: ENV_MESSAGE }
+// Timers in product code usually patch over an ordering or state problem, and copies of the patch spread.
+const PRODUCT_FILES = ["app/**", "features/**"]
+const TIMER_MESSAGE =
+  "Do not use timers in app/ or features/; they usually hide an ordering or state problem. Derive the value during render, use useTransition or useOptimistic for pending UI, useDeferredValue instead of a debounce, and CSS transitions for visual delays. If the feature truly needs a timer (for example polling), use a named hook from lib/."
+const TIMERS = ["setTimeout", "setInterval", "requestAnimationFrame", "requestIdleCallback"]
+
 const NEXT_IMAGE = {
   name: "next/image",
   message: "Render images with <Img> from @/components/Img. It takes the same props as next/image.",
@@ -119,19 +127,12 @@ export default defineConfig([
         "error",
         { patterns: [PARENT_DIRECTORY, FEATURE_INTERNALS, APP_IMPORTS], paths: [NEXT_IMAGE] },
       ],
-      "no-restricted-properties": [
-        "error",
-        {
-          object: "process",
-          property: "env",
-          message: "Read environment variables through `env` from env.mjs, where each one is declared and validated.",
-        },
-      ],
+      "no-restricted-properties": ["error", ENV_PROPERTY],
       "no-restricted-syntax": [
         "error",
         {
           selector: "VariableDeclarator[init.name='process'] > ObjectPattern > Property[key.name='env']",
-          message: "Read environment variables through `env` from env.mjs, where each one is declared and validated.",
+          message: ENV_MESSAGE,
         },
       ],
     },
@@ -155,6 +156,21 @@ export default defineConfig([
       "no-restricted-imports": [
         "error",
         { patterns: [PARENT_DIRECTORY, FEATURE_INTERNALS, APP_IMPORTS, SHARED_TO_FEATURE] },
+      ],
+    },
+  },
+  {
+    // Repeats the process.env entry because this block replaces the rule's options for these files.
+    files: PRODUCT_FILES,
+    ignores: ["**/*.test.{ts,tsx}", "**/*.stories.tsx"],
+    rules: {
+      "no-restricted-globals": ["error", ...TIMERS.map((name) => ({ name, message: TIMER_MESSAGE }))],
+      "no-restricted-properties": [
+        "error",
+        ENV_PROPERTY,
+        ...["window", "globalThis", "self"].flatMap((object) =>
+          TIMERS.map((property) => ({ object, property, message: TIMER_MESSAGE }))
+        ),
       ],
     },
   },

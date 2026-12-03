@@ -61,6 +61,7 @@ The starter takes one approach to each common task and checks it with ESLint, so
 * **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`.
 * **Images** - one `Img` component wraps `next/image` with the same props, plus a `native` escape hatch that records why an image skips the optimizer; plain `<img>` and CSS background photos are lint errors.
 * **Styling** - `cn()` for computed class names and theme colours only.
+* **No timers in product code** - `setTimeout` and friends are lint errors in `app/` and `features/`, where they usually patch over a state problem; a real need goes through a named hook in `lib/`.
 * **Boundaries** - no `../` imports, shared code never depends on a feature, and environment variables are read only through `env.mjs`.
 * **No local exceptions** - inline `eslint-disable` comments have no effect, so every exception sits in `eslint.config.mjs` with its reason, and TODO, FIXME, HACK or workaround notes are lint errors.
 
