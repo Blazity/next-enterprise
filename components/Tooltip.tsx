@@ -2,8 +2,8 @@
 
 import * as RadixTooltip from "@radix-ui/react-tooltip"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 import React from "react"
-import { twMerge } from "tailwind-merge"
 
 const tooltipContent = cva([], {
   variants: {
@@ -60,13 +60,9 @@ export function Tooltip({
       <RadixTooltip.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} delayDuration={200}>
         <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
         <RadixTooltip.Portal>
-          <RadixTooltip.Content
-            side={side}
-            sideOffset={5}
-            className={twMerge(tooltipContent({ intent, size, className }))}
-          >
+          <RadixTooltip.Content side={side} sideOffset={5} className={cn(tooltipContent({ intent, size, className }))}>
             {explainer}
-            {withArrow ? <RadixTooltip.Arrow className={twMerge(tooltipArrow({ intent, size, className }))} /> : null}
+            {withArrow ? <RadixTooltip.Arrow className={cn(tooltipArrow({ intent, size, className }))} /> : null}
           </RadixTooltip.Content>
         </RadixTooltip.Portal>
       </RadixTooltip.Root>

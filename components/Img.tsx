@@ -1,0 +1,31 @@
+import NextImage, { type ImageProps } from "next/image"
+import type { ImgHTMLAttributes } from "react"
+
+/**
+ * Why an image skips the optimizer. Each value is recorded on the element as `data-native`.
+ * - `generated`: made in the browser (a blob or canvas URL).
+ * - `external`: a host the optimizer must not fetch.
+ * - `vector`: an SVG drawn at a size set by CSS.
+ */
+export type NativeImageReason = "generated" | "external" | "vector"
+
+type NativeImageProps = ImgHTMLAttributes<HTMLImageElement> & {
+  src: string
+  alt: string
+  native: NativeImageReason
+}
+
+export type ImgProps = (ImageProps & { native?: never }) | NativeImageProps
+
+/**
+ * The project's only way to render an image. It takes exactly the props of `next/image` and renders it,
+ * so images are resized and served in a modern format. Pass `native` with a reason only when the
+ * optimizer cannot apply; the image is then a plain `<img>`.
+ */
+export function Img(props: ImgProps) {
+  if (props.native !== undefined) {
+    const { native, alt, ...rest } = props
+    return <img alt={alt} {...rest} data-native={native} />
+  }
+  return <NextImage {...props} />
+}

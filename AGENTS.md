@@ -22,11 +22,33 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 - `pnpm lint`, `pnpm prettier`, `pnpm typecheck`, `pnpm test` and `pnpm build` pass. `pnpm typecheck` generates Next.js route types first, so it works on a fresh clone.
 - `pnpm e2e:headless` passes for changes to pages or routes.
 
+## Structure
+
+- `app/` holds routes only. A page composes features and shared components; it does not read data or define actions.
+- `features/<name>/` holds one domain feature, with all its files side by side. Create one with `pnpm gen feature <name>`, then edit it:
+  - `index.ts` is the only file other code may import (`@/features/<name>`).
+  - `actions.ts` is the only place for `"use server"`. Build each action with `actionClient` from `@/lib/safe-action` and a zod input schema, and call `updateTag` for the cache tags it changes. Throw `ActionError` for a failure the user should see; other errors are logged and shown as a generic message.
+  - `queries.ts` holds server-only reads, cached with `"use cache"`, `cacheTag` and `cacheLife`. Cached reads run during `next build`, so whatever they read must be reachable at build time.
+  - `tags.ts` holds the feature's cache tags (a `"use server"` file may only export async functions).
+  - `store.ts` (or a database client) owns the data; components sit next to it.
+- `components/` and `lib/` are shared code and never import a feature.
+- `features/notes` is a working example of all of the above. To remove it, delete `features/notes/`, `app/notes/` and `e2e/notes.spec.ts`.
+
 ## Conventions
 
-- Import project files through the `@/` alias (`@/components/Button/Button`), not relative `../` paths.
+ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on warnings too.
+
+- Import project files through the `@/` alias (`@/components/Button`). Inside a feature, import its files with `./`; never use `../`.
 - Read environment variables through `env` from `env.mjs`, never `process.env` directly, so they stay validated.
-- To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/` and is listed under `patchedDependencies` in `pnpm-workspace.yaml`; commit both.
+- A component is `components/<Name>.tsx`, with its test and stories beside it (`<Name>.test.tsx`, `<Name>.stories.tsx`). The only index file is a feature's entry.
+- Render images with `<Img>` from `@/components/Img`; it takes the props of `next/image`. Pass `sizes` when the image uses `fill` or CSS makes it responsive, so the browser does not download a screen-wide file. Use `loading="eager"` for an image visible on first paint, and `preload` only for the single largest image on the page. A plain `<img>` needs `native` with the reason.
+- Build class names from more than one string with `cn()` from the `cn` package (`import { cn } from "cn"`), not template literals.
+- Use theme colours (`styles/tailwind.css`, `@theme`), not hex values in classes.
+- Await or handle every promise.
+- No timers (`setTimeout`, `setInterval`, `requestAnimationFrame`, `requestIdleCallback`) in `app/` or `features/`. Derive state during render, use `useTransition`, `useOptimistic` or `useDeferredValue`, and CSS for visual delays; a feature that truly needs a timer uses a named hook from `lib/`.
+- Fix a lint error in the code. Inline `eslint-disable` comments have no effect; an exception is a block in `eslint.config.mjs` for the files that need it, with the reason.
+- Leave no TODO, FIXME, HACK or workaround notes. Fix the cause in the same change or track it as an issue; a comment only says why the code is as it is.
+- To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/`, is listed under `patchedDependencies` in `pnpm-workspace.yaml` and is recorded in `pnpm-lock.yaml`; commit all three.
 
 ## Tools
 

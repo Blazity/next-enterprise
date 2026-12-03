@@ -53,6 +53,20 @@ With this template you will get all the boilerplate features included:
 * [Semantic Release](https://github.com/semantic-release/semantic-release) - Automated changelog generation
 * [T3 Env](https://env.t3.gg/) - Streamlined environment variable management
 
+### Conventions, enforced by lint
+
+The starter takes one approach to each common task and checks it with ESLint, so people and coding agents write code the same way:
+
+* **Feature folders** - each feature lives in `features/<name>/` with its server actions, cached queries, cache tags and components side by side, and is imported only through its `index.ts`. `pnpm gen feature <name>` scaffolds a new one; `features/notes` is a working example.
+* **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`.
+* **Images** - one `Img` component wraps `next/image` with the same props, plus a `native` escape hatch that records why an image skips the optimizer; plain `<img>` and CSS background photos are lint errors.
+* **Styling** - `cn()` for computed class names and theme colours only.
+* **No timers in product code** - `setTimeout` and friends are lint errors in `app/` and `features/`, where they usually patch over a state problem; a real need goes through a named hook in `lib/`.
+* **Boundaries** - no `../` imports, shared code never depends on a feature, and environment variables are read only through `env.mjs`.
+* **No local exceptions** - inline `eslint-disable` comments have no effect, so every exception sits in `eslint.config.mjs` with its reason, and TODO, FIXME, HACK or workaround notes are lint errors.
+
+`pnpm lint` fails on warnings as well as errors. See `AGENTS.md` for the full list.
+
 ### AI coding agents
 
 The repository is set up for coding agents such as Claude Code, Codex and Cursor:

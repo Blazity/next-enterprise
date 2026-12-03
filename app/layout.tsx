@@ -1,3 +1,4 @@
+import { cn } from "cn"
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google"
 
 import "@/styles/tailwind.css"
@@ -8,7 +9,7 @@ const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subset
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+    <html lang="en" className={cn(manrope.variable, inter.variable, jetbrainsMono.variable, "antialiased")}>
       <body className="bg-neutral-50 font-sans text-neutral-900">{children}</body>
     </html>
   )
