@@ -5,7 +5,7 @@ import { z } from "zod"
 
 import { actionClient, ActionError } from "@/lib/safe-action"
 
-import { addNote, removeNote, TITLE_MAX_LENGTH } from "./store"
+import { addNote, noteIdSchema, removeNote, TITLE_MAX_LENGTH } from "./store"
 import { NOTES_TAG } from "./tags"
 
 const createNoteSchema = z.object({
@@ -22,7 +22,7 @@ export const createNote = actionClient.inputSchema(createNoteSchema).action(asyn
   return { id: note.id }
 })
 
-const deleteNoteSchema = z.object({ id: z.uuid() })
+const deleteNoteSchema = z.object({ id: noteIdSchema })
 
 export const deleteNote = actionClient.inputSchema(deleteNoteSchema).action(async ({ parsedInput }) => {
   const removed = removeNote(parsedInput.id)
