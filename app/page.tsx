@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { Button } from "@/components/Button/Button"
-import { Img } from "@/components/Img/Img"
+import { Img } from "@/components/Img"
 
 import { LP_GRID_ITEMS } from "@/lp-items"
 import logo from "@/public/blazity-logo.svg"

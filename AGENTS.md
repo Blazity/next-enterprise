@@ -40,7 +40,7 @@ ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on
 
 - Import project files through the `@/` alias (`@/components/Button/Button`). Inside a feature, import its files with `./`; never use `../`.
 - Read environment variables through `env` from `env.mjs`, never `process.env` directly, so they stay validated.
-- Render images with `<Img>` from `@/components/Img/Img` and pass `sizes`; use `preload` for an image visible on first paint. A plain `<img>` needs `native` with the reason.
+- Render images with `<Img>` from `@/components/Img` and pass `sizes`; use `preload` for an image visible on first paint. A plain `<img>` needs `native` with the reason.
 - Build class names from more than one string with `cn()` from `@/lib/cn`, not template literals.
 - Use theme colours (`styles/tailwind.css`, `@theme`), not hex values in classes.
 - Await or handle every promise.

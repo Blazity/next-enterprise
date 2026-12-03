@@ -75,7 +75,7 @@ const noRawImg = {
     type: "problem",
     messages: {
       useImg:
-        'Render images with <Img> from @/components/Img/Img and pass sizes. For an image the optimizer cannot handle, pass native="generated" | "external" | "vector".',
+        'Render images with <Img> from @/components/Img and pass sizes. For an image the optimizer cannot handle, pass native="generated" | "external" | "vector".',
     },
     schema: [],
   },
