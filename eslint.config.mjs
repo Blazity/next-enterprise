@@ -104,6 +104,7 @@ export default defineConfig([
       "@next/next/no-img-element": "off",
       "project/no-background-image": "error",
       "project/no-hex-color-class": "error",
+      "project/file-layout": "error",
       "import/no-cycle": "error",
       "no-restricted-imports": [
         "error",

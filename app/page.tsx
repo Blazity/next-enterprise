@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { Button } from "@/components/Button/Button"
+import { Button } from "@/components/Button"
 import { Img } from "@/components/Img"
 
 import { LP_GRID_ITEMS } from "@/lp-items"

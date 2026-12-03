@@ -155,6 +155,44 @@ const noHexColorClass = {
   },
 }
 
+/**
+ * A file is named for what it exports, so imports, editor tabs and search results show what it is: a
+ * component is `components/<Name>.tsx` with its test and stories beside it, and the only index file is a
+ * feature's entry.
+ */
+const fileLayout = {
+  meta: {
+    type: "suggestion",
+    messages: {
+      componentFolder:
+        "Move this component to {{suggested}} and keep its test and stories beside it (for example {{name}}.test.tsx). Do not wrap a single component in a folder named after it.",
+      indexFile:
+        "Name this file for what it exports instead of index. Only a feature's entry, features/<name>/index.ts, is an index file.",
+    },
+    schema: [],
+  },
+  create(context) {
+    const filename = context.filename.replaceAll("\\", "/")
+    return {
+      Program(node) {
+        const folderComponent = filename.match(/(?:^|\/)components\/(?:.+\/)?([^/]+)\/\1\.(tsx|ts)$/)
+        if (folderComponent) {
+          const [, name, extension] = folderComponent
+          const suggested = filename.slice(filename.lastIndexOf("components/")).replace(`${name}/${name}.`, `${name}.`)
+          context.report({
+            node,
+            messageId: "componentFolder",
+            data: { name, suggested: suggested.replace(/\.(tsx|ts)$/, `.${extension}`) },
+          })
+        }
+        if (/(?:^|\/)index\.(tsx|ts)$/.test(filename) && !/(?:^|\/)features\/[^/]+\/index\.ts$/.test(filename)) {
+          context.report({ node, messageId: "indexFile" })
+        }
+      },
+    }
+  },
+}
+
 const plugin = {
   meta: { name: "project" },
   rules: {
@@ -163,6 +201,7 @@ const plugin = {
     "no-raw-img": noRawImg,
     "no-background-image": noBackgroundImage,
     "no-hex-color-class": noHexColorClass,
+    "file-layout": fileLayout,
   },
 }
 
