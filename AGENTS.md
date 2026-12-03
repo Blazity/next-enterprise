@@ -38,13 +38,14 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 
 ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on warnings too.
 
-- Import project files through the `@/` alias (`@/components/Button/Button`). Inside a feature, import its files with `./`; never use `../`.
+- Import project files through the `@/` alias (`@/components/Button`). Inside a feature, import its files with `./`; never use `../`.
 - Read environment variables through `env` from `env.mjs`, never `process.env` directly, so they stay validated.
+- A component is `components/<Name>.tsx`, with its test and stories beside it (`<Name>.test.tsx`, `<Name>.stories.tsx`). The only index file is a feature's entry.
 - Render images with `<Img>` from `@/components/Img` and pass `sizes`; use `preload` for an image visible on first paint. A plain `<img>` needs `native` with the reason.
 - Build class names from more than one string with `cn()` from `@/lib/cn`, not template literals.
 - Use theme colours (`styles/tailwind.css`, `@theme`), not hex values in classes.
 - Await or handle every promise.
-- To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/` and is listed under `patchedDependencies` in `pnpm-workspace.yaml`; commit both.
+- To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/`, is listed under `patchedDependencies` in `pnpm-workspace.yaml` and is recorded in `pnpm-lock.yaml`; commit all three.
 
 ## Tools
 
