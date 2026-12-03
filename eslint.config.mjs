@@ -33,7 +33,7 @@ const SHARED_TO_FEATURE = {
 }
 const NEXT_IMAGE = {
   name: "next/image",
-  message: "Render images with <Img> from @/components/Img; it requires sizes so the optimizer can serve the right width.",
+  message: "Render images with <Img> from @/components/Img. It takes the same props as next/image.",
 }
 
 export default defineConfig([

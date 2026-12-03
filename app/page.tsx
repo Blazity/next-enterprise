@@ -31,7 +31,7 @@ export default function Web() {
       <header className="bg-neutral-900">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
           <a href="https://blazity.com" aria-label="Blazity">
-            <Img src={logo} alt="Blazity" sizes="117px" preload className="h-9 w-auto" />
+            <Img src={logo} alt="Blazity" loading="eager" className="h-9 w-auto" />
           </a>
           <nav className="flex items-center gap-6">
             <a href="https://docs.blazity.com" className="hover:text-cta hidden text-white sm:inline">

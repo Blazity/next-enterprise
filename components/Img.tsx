@@ -9,28 +9,18 @@ import type { ImgHTMLAttributes } from "react"
  */
 export type NativeImageReason = "generated" | "external" | "vector"
 
-type OptimizedImageProps = Omit<ImageProps, "sizes" | "priority"> & {
-  /**
-   * How wide the image is drawn at each breakpoint, for example `"(min-width: 1024px) 50vw, 92vw"`.
-   * The browser uses it to pick the smallest file that still looks sharp.
-   */
-  sizes: string
-  native?: never
-}
-
 type NativeImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   src: string
   alt: string
   native: NativeImageReason
 }
 
-export type ImgProps = OptimizedImageProps | NativeImageProps
+export type ImgProps = (ImageProps & { native?: never }) | NativeImageProps
 
 /**
- * The project's only way to render an image. By default it renders `next/image`, which resizes the
- * image to the width it is drawn at and serves a modern format; `sizes` is required for that. Use
- * `preload` for an image visible on first paint. Pass `native` with a reason only when optimization
- * cannot apply.
+ * The project's only way to render an image. It takes exactly the props of `next/image` and renders it,
+ * so images are resized and served in a modern format. Pass `native` with a reason only when the
+ * optimizer cannot apply; the image is then a plain `<img>`.
  */
 export function Img(props: ImgProps) {
   if (props.native !== undefined) {
