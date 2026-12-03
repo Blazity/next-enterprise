@@ -25,7 +25,6 @@ export type ImgProps = (ImageProps & { native?: never }) | NativeImageProps
 export function Img(props: ImgProps) {
   if (props.native !== undefined) {
     const { native, alt, ...rest } = props
-    // eslint-disable-next-line project/no-raw-img -- The one sanctioned <img>: callers pass `native` with the reason optimization does not apply.
     return <img alt={alt} {...rest} data-native={native} />
   }
   return <NextImage {...props} />
