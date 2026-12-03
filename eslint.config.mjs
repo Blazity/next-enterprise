@@ -37,6 +37,16 @@ const NEXT_IMAGE = {
 }
 
 export default defineConfig([
+  {
+    // Inline eslint-disable comments and rule config have no effect: an exception is a block in this file,
+    // scoped to the files that need it, with the reason beside it. project/no-lint-directive reports them.
+    linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "error" },
+    plugins: { project },
+    rules: {
+      "project/no-lint-directive": "error",
+      "project/no-stopgap-note": "error",
+    },
+  },
   ...nextVitals,
   ...nextTs,
   ...storybook.configs["flat/recommended"],
@@ -95,7 +105,6 @@ export default defineConfig([
   // import pattern because a later block replaces a rule's options instead of merging them.
   {
     files: SOURCE_FILES,
-    plugins: { project },
     rules: {
       "project/use-server-location": "error",
       "project/no-classname-template": "error",
@@ -138,9 +147,11 @@ export default defineConfig([
     },
   },
   {
-    // The Img component is the one file that may import next/image.
+    // The Img component is the one file that may import next/image, and the one place a plain <img> is
+    // rendered: callers reach it only by passing `native` with the reason the optimizer does not apply.
     files: [IMG_COMPONENT],
     rules: {
+      "project/no-raw-img": "off",
       "no-restricted-imports": [
         "error",
         { patterns: [PARENT_DIRECTORY, FEATURE_INTERNALS, APP_IMPORTS, SHARED_TO_FEATURE] },

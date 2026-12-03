@@ -7,6 +7,10 @@ const HEX_COLOR_CLASS = /(^|[\s"'`:])[\w-]+-\[#[0-9a-fA-F]{3,8}\]/
 // A Tailwind class that sets a background image from a URL, for example `bg-[url(/team.jpg)]` or, with a type
 // hint, `bg-[image:url(/team.jpg)]`.
 const URL_BACKGROUND_CLASS = /(^|[\s"'`:])bg-\[(?:image:|url:)?url\(/
+// A comment that changes ESLint's behaviour: a disable or enable directive, or inline rule or globals config.
+const LINT_DIRECTIVE = /^\s*(?:eslint-disable|eslint-enable|eslint-env|eslint\s|globals?\s|exported\s)/
+// A note that marks code as unfinished or as a stopgap.
+const STOPGAP_NOTE = /\b(?:todo|fixme|hack|xxx|workaround)\b/i
 
 function isUseServer(statement) {
   return statement.type === "ExpressionStatement" && statement.directive === "use server"
@@ -193,6 +197,51 @@ const fileLayout = {
   },
 }
 
+/**
+ * Lint exceptions live in eslint.config.mjs, where a reviewer sees them, never in the code. Inline
+ * directives are also ignored through `noInlineConfig`; this rule says what to do instead.
+ */
+const noLintDirective = {
+  meta: {
+    type: "problem",
+    messages: {
+      fixCause:
+        "Fix the code instead of disabling the rule. If the rule is wrong for a whole file, turn it off for that file in eslint.config.mjs with a comment that gives the reason.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          if (LINT_DIRECTIVE.test(comment.value)) context.report({ loc: comment.loc, messageId: "fixCause" })
+        }
+      },
+    }
+  },
+}
+
+/** A stopgap note in a comment gets copied as the pattern by the next change, so it is not allowed. */
+const noStopgapNote = {
+  meta: {
+    type: "problem",
+    messages: {
+      fixNow:
+        "Do not leave TODO, FIXME, HACK, XXX or workaround notes: the next change copies them as the pattern. Fix the cause in this change, or track the follow-up as an issue. A comment states why the code is as it is, for example a constraint of a library.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          if (STOPGAP_NOTE.test(comment.value)) context.report({ loc: comment.loc, messageId: "fixNow" })
+        }
+      },
+    }
+  },
+}
+
 const plugin = {
   meta: { name: "project" },
   rules: {
@@ -202,6 +251,8 @@ const plugin = {
     "no-background-image": noBackgroundImage,
     "no-hex-color-class": noHexColorClass,
     "file-layout": fileLayout,
+    "no-lint-directive": noLintDirective,
+    "no-stopgap-note": noStopgapNote,
   },
 }
 
