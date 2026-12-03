@@ -11,7 +11,7 @@ import project from "./lint/plugin.mjs"
 // Application source the project conventions apply to. Config files and scripts at the root are excluded.
 const SOURCE_FILES = ["app/**", "features/**", "components/**", "lib/**", "lp-items.tsx", "instrumentation.ts"]
 const SHARED_FILES = ["components/**", "lib/**"]
-const IMG_COMPONENT = "components/Img/Img.tsx"
+const IMG_COMPONENT = "components/Img.tsx"
 
 const PARENT_DIRECTORY = {
   group: ["../*"],
@@ -33,7 +33,7 @@ const SHARED_TO_FEATURE = {
 }
 const NEXT_IMAGE = {
   name: "next/image",
-  message: "Render images with <Img> from @/components/Img/Img; it requires sizes so the optimizer can serve the right width.",
+  message: "Render images with <Img> from @/components/Img; it requires sizes so the optimizer can serve the right width.",
 }
 
 export default defineConfig([
