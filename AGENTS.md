@@ -42,7 +42,7 @@ ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on
 - Read environment variables through `env` from `env.mjs`, never `process.env` directly, so they stay validated.
 - A component is `components/<Name>.tsx`, with its test and stories beside it (`<Name>.test.tsx`, `<Name>.stories.tsx`). The only index file is a feature's entry.
 - Render images with `<Img>` from `@/components/Img`; it takes the props of `next/image`. Pass `sizes` when the image uses `fill` or CSS makes it responsive, so the browser does not download a screen-wide file. Use `loading="eager"` for an image visible on first paint, and `preload` only for the single largest image on the page. A plain `<img>` needs `native` with the reason.
-- Build class names from more than one string with `cn()` from `@/lib/cn`, not template literals.
+- Build class names from more than one string with `cn()` from the `cn` package (`import { cn } from "cn"`), not template literals.
 - Use theme colours (`styles/tailwind.css`, `@theme`), not hex values in classes.
 - Await or handle every promise.
 - To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/`, is listed under `patchedDependencies` in `pnpm-workspace.yaml` and is recorded in `pnpm-lock.yaml`; commit all three.
