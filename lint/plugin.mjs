@@ -242,6 +242,76 @@ const noStopgapNote = {
   },
 }
 
+const EFFECT_HOOKS = new Set(["useEffect", "useLayoutEffect"])
+const ACTION_HOOKS = new Set(["useAction", "useOptimisticAction", "useStateAction"])
+const ACTIONS_MODULE = /(^|\/)actions$/
+
+function isEffectCall(node) {
+  const callee = node.callee
+  if (callee.type === "Identifier") return EFFECT_HOOKS.has(callee.name)
+  return (
+    callee.type === "MemberExpression" &&
+    callee.object.type === "Identifier" &&
+    callee.object.name === "React" &&
+    callee.property.type === "Identifier" &&
+    EFFECT_HOOKS.has(callee.property.name)
+  )
+}
+
+function isActionHookCall(node) {
+  return node?.type === "CallExpression" && node.callee.type === "Identifier" && ACTION_HOOKS.has(node.callee.name)
+}
+
+/**
+ * Data is read in server components and actions run from event handlers, so an effect never fetches or
+ * calls a server action. Reported calls: fetch, functions imported from an actions module, and the
+ * execute functions returned by next-safe-action's hooks.
+ */
+const noEffectDataFetch = {
+  meta: {
+    type: "problem",
+    messages: {
+      noFetch:
+        "Do not fetch data or call server actions from an effect. Read data in a server component through the feature's queries.ts, and run actions from the event handler that triggers them (for example execute() from useAction in onSubmit or onClick).",
+    },
+    schema: [],
+  },
+  create(context) {
+    // Names that call a server action: imports from an actions module, and execute functions or results
+    // of useAction and the other next-safe-action hooks.
+    const actionNames = new Set()
+    const actionHookResults = new Set()
+    const insideEffect = (node) =>
+      context.sourceCode.getAncestors(node).some(
+        (ancestor, index, ancestors) =>
+          ancestor.type === "CallExpression" && isEffectCall(ancestor) && ancestors[index + 1] === ancestor.arguments[0]
+      )
+    return {
+      ImportDeclaration(node) {
+        if (!ACTIONS_MODULE.test(node.source.value)) return
+        for (const specifier of node.specifiers) actionNames.add(specifier.local.name)
+      },
+      VariableDeclarator(node) {
+        if (!isActionHookCall(node.init)) return
+        if (node.id.type === "Identifier") actionHookResults.add(node.id.name)
+        if (node.id.type !== "ObjectPattern") return
+        for (const property of node.id.properties) {
+          if (property.type === "Property" && property.value.type === "Identifier") actionNames.add(property.value.name)
+        }
+      },
+      "CallExpression:exit"(node) {
+        const callee = node.callee
+        const callsData =
+          (callee.type === "Identifier" && (callee.name === "fetch" || actionNames.has(callee.name))) ||
+          (callee.type === "MemberExpression" &&
+            callee.object.type === "Identifier" &&
+            actionHookResults.has(callee.object.name))
+        if (callsData && insideEffect(node)) context.report({ node, messageId: "noFetch" })
+      },
+    }
+  },
+}
+
 const plugin = {
   meta: { name: "project" },
   rules: {
@@ -253,6 +323,7 @@ const plugin = {
     "file-layout": fileLayout,
     "no-lint-directive": noLintDirective,
     "no-stopgap-note": noStopgapNote,
+    "no-effect-data-fetch": noEffectDataFetch,
   },
 }
 

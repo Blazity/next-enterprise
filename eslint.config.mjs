@@ -164,6 +164,7 @@ export default defineConfig([
     files: PRODUCT_FILES,
     ignores: ["**/*.test.{ts,tsx}", "**/*.stories.tsx"],
     rules: {
+      "project/no-effect-data-fetch": "error",
       "no-restricted-globals": ["error", ...TIMERS.map((name) => ({ name, message: TIMER_MESSAGE }))],
       "no-restricted-properties": [
         "error",
