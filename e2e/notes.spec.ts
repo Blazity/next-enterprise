@@ -36,7 +36,8 @@ test("handles a note submitted before the page's scripts have loaded", async ({ 
     await route.continue()
   })
 
-  await page.goto("/notes", { waitUntil: "commit" })
+  // The whole document is parsed (scripts are async, so this does not wait for them) before the submit.
+  await page.goto("/notes", { waitUntil: "domcontentloaded" })
   await page.getByLabel("Title").fill(title)
   // Enter submits the form. A click would wait for a stable frame, which WebKit does not paint while
   // scripts are pending.
