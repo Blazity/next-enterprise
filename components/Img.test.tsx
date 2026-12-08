@@ -20,4 +20,9 @@ describe("Img", () => {
     expect(image).toHaveAttribute("data-native", "generated")
     expect(image).not.toHaveAttribute("srcset")
   })
+
+  it("has no way to skip the optimizer without a reason", () => {
+    // @ts-expect-error `unoptimized` is not a prop; an image that skips the optimizer uses `native`.
+    render(<Img src="/photo.jpg" alt="Team photo" width={800} height={600} unoptimized />)
+  })
 })
