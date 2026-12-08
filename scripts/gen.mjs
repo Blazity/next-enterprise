@@ -106,7 +106,7 @@ const create${pascal}ItemSchema = z.object({
   name: z.string().trim().min(1, "Enter a name."),
 })
 
-// Submit it from a form: const [result, formAction, isPending] = useActionState(create${pascal}Item, {})
+// Submit it from a form: const { formAction, isPending, result } = useStateAction(create${pascal}Item)
 export const create${pascal}Item = actionClient
   .inputSchema(formInput(create${pascal}ItemSchema), { handleValidationErrorsShape: formErrors })
   .stateAction(async ({ parsedInput }) => {
