@@ -15,12 +15,13 @@ type NativeImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   native: NativeImageReason
 }
 
-export type ImgProps = (ImageProps & { native?: never }) | NativeImageProps
+// `unoptimized` is left out: it skips the optimizer without a recorded reason, which is what `native` is for.
+export type ImgProps = (Omit<ImageProps, "unoptimized"> & { native?: never }) | NativeImageProps
 
 /**
- * The project's only way to render an image. It takes exactly the props of `next/image` and renders it,
- * so images are resized and served in a modern format. Pass `native` with a reason only when the
- * optimizer cannot apply; the image is then a plain `<img>`.
+ * The project's only way to render an image. It takes the props of `next/image` (all but `unoptimized`)
+ * and renders it, so images are resized and served in a modern format. Pass `native` with a reason only
+ * when the optimizer cannot apply; the image is then a plain `<img>`.
  */
 export function Img(props: ImgProps) {
   if (props.native !== undefined) {
