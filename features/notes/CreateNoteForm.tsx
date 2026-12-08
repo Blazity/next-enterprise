@@ -7,6 +7,8 @@ import { createNote } from "./actions"
 export function CreateNoteForm() {
   const [result, formAction, isPending] = useActionState(createNote, {})
   const titleErrors = result.validationErrors?.fieldErrors.title
+  // The form resets after every submit; a title that was not saved is put back so it is not lost.
+  const unsaved = result.validationErrors?.values ?? (result.data?.status === "full" ? result.data.values : undefined)
 
   return (
     // The server validates, so the browser's own checks are off and every message has one source.
@@ -18,8 +20,7 @@ export function CreateNoteForm() {
         <input
           id="note-title"
           name="title"
-          // The form resets after every submit; a rejected title is put back so it can be corrected.
-          defaultValue={result.validationErrors?.values.title}
+          defaultValue={unsaved?.title}
           // Read-only while saving, so that reset cannot erase text typed in the meantime. readOnly (unlike
           // disabled) keeps focus in the field after submitting with Enter.
           readOnly={isPending}

@@ -16,12 +16,13 @@ const createNoteSchema = z.object({
     .max(TITLE_MAX_LENGTH, `Keep the title under ${TITLE_MAX_LENGTH} characters.`),
 })
 
-// A full list is an outcome the form handles, so it is part of the result and not a thrown error.
+// A full list is an outcome the form handles, so it is part of the result and not a thrown error. The
+// title comes back with it, so the form can keep the text that was not saved.
 export const createNote = actionClient
   .inputSchema(formInput(createNoteSchema), { handleValidationErrorsShape: formErrors })
   .stateAction(async ({ parsedInput }) => {
     const note = await addNote(parsedInput.title)
-    if (!note) return { status: "full" as const }
+    if (!note) return { status: "full" as const, values: parsedInput }
     updateTag(NOTES_TAG)
     return { status: "created" as const }
   })

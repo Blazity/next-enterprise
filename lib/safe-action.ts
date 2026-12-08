@@ -48,16 +48,17 @@ function textFields(form: FormData): Record<string, string> {
   return fields
 }
 
-/** Wraps an action's input schema so it validates the fields of a submitted form. */
+/** Wraps an action's input schema so it validates the fields of a submitted form, files included. */
 export function formInput<Schema extends z.ZodType>(schema: Schema) {
-  return z.preprocess((input) => (input instanceof FormData ? textFields(input) : input), schema)
+  return z.preprocess((input) => (input instanceof FormData ? Object.fromEntries(input) : input), schema)
 }
 
 /**
  * The validation errors of a form action: `fieldErrors.<field>` lists the messages for a field,
- * `formErrors` those for the form as a whole, and `values` holds the submitted text. A form resets after
- * every submit, so each field takes `defaultValue={result.validationErrors?.values.<field>}` to keep what
- * the user typed when the input was rejected.
+ * `formErrors` those for the form as a whole, and `values` holds the submitted text (not files). A form
+ * resets after every submit, so each field takes `defaultValue={result.validationErrors?.values.<field>}`
+ * to keep what the user typed when the input was rejected. An action that turns valid input down for
+ * another reason returns the values with that outcome, for the same purpose.
  */
 export async function formErrors<Errors extends { _errors?: string[] }>(
   errors: Errors,
