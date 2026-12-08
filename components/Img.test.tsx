@@ -24,5 +24,8 @@ describe("Img", () => {
   it("has no way to skip the optimizer without a reason", () => {
     // @ts-expect-error `unoptimized` is not a prop; an image that skips the optimizer uses `native`.
     render(<Img src="/photo.jpg" alt="Team photo" width={800} height={600} unoptimized />)
+    const spread = { src: "/photo.jpg", alt: "Team photo", width: 800, height: 600, unoptimized: true }
+    // @ts-expect-error The same holds when the props arrive through a spread.
+    render(<Img {...spread} />)
   })
 })

@@ -16,7 +16,7 @@ type NativeImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 }
 
 // `unoptimized` is left out: it skips the optimizer without a recorded reason, which is what `native` is for.
-export type ImgProps = (Omit<ImageProps, "unoptimized"> & { native?: never }) | NativeImageProps
+export type ImgProps = (Omit<ImageProps, "unoptimized"> & { native?: never; unoptimized?: never }) | NativeImageProps
 
 /**
  * The project's only way to render an image. It takes the props of `next/image` (all but `unoptimized`)
