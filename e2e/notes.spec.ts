@@ -38,7 +38,9 @@ test("handles a note submitted before the page's scripts have loaded", async ({ 
 
   await page.goto("/notes", { waitUntil: "commit" })
   await page.getByLabel("Title").fill(title)
-  await page.getByRole("button", { name: "Add note" }).click()
+  // Enter submits the form. A click would wait for a stable frame, which WebKit does not paint while
+  // scripts are pending.
+  await page.getByLabel("Title").press("Enter")
   releaseScripts()
 
   await expect(page.getByRole("list", { name: "Notes" }).getByText(title)).toBeVisible()
