@@ -2,7 +2,7 @@
 /**
  * Scaffolds project code in the shape the lint rules expect.
  *
- *   pnpm gen feature <name>   creates features/<name>/ with a store, cache tags, a cached query, a server
+ *   pnpm gen feature <name>   creates features/<name>/ with a store, cache tags, a cached query, a form
  *                             action, a server component, a public index.ts and a passing unit test.
  *
  * <name> is kebab-case, for example `invoices` or `team-members`.
@@ -41,20 +41,21 @@ export const ${tag} = "${name}"
   "store.ts": `import "server-only"
 
 /**
- * ${pascal} are kept in memory, per server process. Replace this module with a database client.
+ * ${pascal} are kept in memory, per server process. The functions are async and are the only way to reach
+ * the data, so a database client can replace the Map without changing their callers.
  */
-export type ${pascal}Item = {
+export type ${pascal}Item = Readonly<{
   id: string
   name: string
-}
+}>
 
 const items = new Map<string, ${pascal}Item>()
 
-export function list${pascal}(): ${pascal}Item[] {
+export async function list${pascal}(): Promise<${pascal}Item[]> {
   return [...items.values()]
 }
 
-export function add${pascal}Item(name: string): ${pascal}Item {
+export async function add${pascal}Item(name: string): Promise<${pascal}Item> {
   const item: ${pascal}Item = { id: crypto.randomUUID(), name }
   items.set(item.id, item)
   return item
@@ -65,10 +66,10 @@ export function add${pascal}Item(name: string): ${pascal}Item {
 import { add${pascal}Item, list${pascal} } from "./store"
 
 describe("${name} store", () => {
-  it("lists added items", () => {
-    const item = add${pascal}Item("First")
+  it("lists added items", async () => {
+    const item = await add${pascal}Item("First")
 
-    expect(list${pascal}()).toContainEqual(item)
+    expect(await list${pascal}()).toContainEqual(item)
   })
 })
 `,
@@ -79,6 +80,11 @@ import { cacheLife, cacheTag } from "next/cache"
 import { list${pascal} } from "./store"
 import { ${tag} } from "./tags"
 
+/**
+ * Cached until an action updates the tag, which is correct only while this feature's actions are the one
+ * way the data changes. If something else can change it, give the read a short \`cacheLife\`, or leave out
+ * \`"use cache"\` and call \`await connection()\` to read it on every request.
+ */
 export async function get${pascal}() {
   "use cache"
   cacheTag(${tag})
@@ -91,7 +97,7 @@ export async function get${pascal}() {
 import { updateTag } from "next/cache"
 import { z } from "zod"
 
-import { actionClient } from "@/lib/safe-action"
+import { actionClient, formErrors, formInput } from "@/lib/safe-action"
 
 import { add${pascal}Item } from "./store"
 import { ${tag} } from "./tags"
@@ -100,12 +106,13 @@ const create${pascal}ItemSchema = z.object({
   name: z.string().trim().min(1, "Enter a name."),
 })
 
+// Submit it from a form: const [result, formAction, isPending] = useActionState(create${pascal}Item, {})
 export const create${pascal}Item = actionClient
-  .inputSchema(create${pascal}ItemSchema)
-  .action(async ({ parsedInput }) => {
-    const item = add${pascal}Item(parsedInput.name)
+  .inputSchema(formInput(create${pascal}ItemSchema), { handleValidationErrorsShape: formErrors })
+  .stateAction(async ({ parsedInput }) => {
+    await add${pascal}Item(parsedInput.name)
     updateTag(${tag})
-    return { id: item.id }
+    return { status: "created" as const }
   })
 `,
   [`${pascal}Section.tsx`]: `import { get${pascal} } from "./queries"

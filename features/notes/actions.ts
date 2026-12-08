@@ -3,7 +3,7 @@
 import { updateTag } from "next/cache"
 import { z } from "zod"
 
-import { actionClient, ActionError } from "@/lib/safe-action"
+import { actionClient, formErrors, formInput } from "@/lib/safe-action"
 
 import { addNote, noteIdSchema, removeNote, TITLE_MAX_LENGTH } from "./store"
 import { NOTES_TAG } from "./tags"
@@ -16,17 +16,22 @@ const createNoteSchema = z.object({
     .max(TITLE_MAX_LENGTH, `Keep the title under ${TITLE_MAX_LENGTH} characters.`),
 })
 
-export const createNote = actionClient.inputSchema(createNoteSchema).action(async ({ parsedInput }) => {
-  const note = addNote(parsedInput.title)
-  updateTag(NOTES_TAG)
-  return { id: note.id }
-})
+// A full list is an outcome the form handles, so it is part of the result and not a thrown error.
+export const createNote = actionClient
+  .inputSchema(formInput(createNoteSchema), { handleValidationErrorsShape: formErrors })
+  .stateAction(async ({ parsedInput }) => {
+    const note = await addNote(parsedInput.title)
+    if (!note) return { status: "full" as const }
+    updateTag(NOTES_TAG)
+    return { status: "created" as const }
+  })
 
 const deleteNoteSchema = z.object({ id: noteIdSchema })
 
-export const deleteNote = actionClient.inputSchema(deleteNoteSchema).action(async ({ parsedInput }) => {
-  const removed = removeNote(parsedInput.id)
-  // Refresh the list either way: a note already deleted elsewhere should disappear from this view too.
-  updateTag(NOTES_TAG)
-  if (!removed) throw new ActionError("This note no longer exists.")
-})
+export const deleteNote = actionClient
+  .inputSchema(formInput(deleteNoteSchema), { handleValidationErrorsShape: formErrors })
+  .stateAction(async ({ parsedInput }) => {
+    await removeNote(parsedInput.id)
+    // Refresh the list even when the note was already gone, so it disappears from this view too.
+    updateTag(NOTES_TAG)
+  })
