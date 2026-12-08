@@ -162,8 +162,8 @@ const noHexColorClass = {
 
 /**
  * A file is named for what it exports, so imports, editor tabs and search results show what it is: a
- * component is `components/<Name>.tsx` with its test and stories beside it, and the only index file is a
- * feature's entry.
+ * component is `components/<Name>.tsx` with its test and stories beside it, a hook is `use<Name>.ts`, and
+ * the only index file is a feature's entry.
  */
 const fileLayout = {
   meta: {
@@ -173,6 +173,8 @@ const fileLayout = {
         "Move this component to {{suggested}} and keep its test and stories beside it (for example {{name}}.test.tsx). Do not wrap a single component in a folder named after it.",
       indexFile:
         "Name this file for what it exports instead of index. Only a feature's entry, features/<name>/index.ts, is an index file.",
+      hookFile:
+        "Name a hook's file after the hook, in camelCase: {{suggested}}. Before adding a hook, check lib/ for one that already does the job (useTimedFlag, useDebouncedCallback).",
     },
     schema: [],
   },
@@ -189,6 +191,12 @@ const fileLayout = {
             messageId: "componentFolder",
             data: { name, suggested: suggested.replace(/\.(tsx|ts)$/, `.${extension}`) },
           })
+        }
+        const kebabHook = filename.match(/(?:^|\/)(use(?:-[a-z0-9]+)+)(\.test)?\.(tsx|ts)$/)
+        if (kebabHook) {
+          const [, name, test = "", extension] = kebabHook
+          const camel = name.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase())
+          context.report({ node, messageId: "hookFile", data: { suggested: `${camel}${test}.${extension}` } })
         }
         if (/(?:^|\/)index\.(tsx|ts)$/.test(filename) && !/(?:^|\/)features\/[^/]+\/index\.ts$/.test(filename)) {
           context.report({ node, messageId: "indexFile" })
