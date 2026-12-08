@@ -1,11 +1,11 @@
 "use client"
 
-import { useActionState } from "react"
+import { useStateAction } from "next-safe-action/hooks"
 
 import { deleteNote } from "./actions"
 
 export function DeleteNoteButton({ id, title }: { id: string; title: string }) {
-  const [result, formAction, isPending] = useActionState(deleteNote, {})
+  const { formAction, isPending, result } = useStateAction(deleteNote)
 
   return (
     <form action={formAction} className="flex items-center gap-3">

@@ -1,6 +1,6 @@
-import { expect, type Page, test } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
-async function addValidateAndDelete(page: Page) {
+test("adds, validates and deletes a note", async ({ page }) => {
   const title = `Note ${crypto.randomUUID()}`
   await page.goto("/notes")
 
@@ -20,24 +20,28 @@ async function addValidateAndDelete(page: Page) {
   await expect(notes.getByText(title)).toBeVisible()
   await expect(page.getByLabel("Title")).toHaveValue("")
 
-  // A fresh visit, not a reload: without JavaScript the page is the response to the form post, and
-  // reloading it would post the form again. The visit is retried because the page is cached: when another
-  // test changes the list at the same moment, one request can still get the snapshot from just before.
-  await expect(async () => {
-    await page.goto("/notes")
-    await expect(notes.getByText(title)).toBeVisible({ timeout: 1000 })
-  }).toPass()
+  await page.reload()
+  await expect(notes.getByText(title)).toBeVisible()
 
   await page.getByRole("button", { name: `Delete "${title}"` }).click()
   await expect(page.getByText(title)).toHaveCount(0)
-}
-
-test("adds, validates and deletes a note", async ({ page }) => {
-  await addValidateAndDelete(page)
 })
 
-test("works the same before the page's JavaScript has loaded", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false })
-  await addValidateAndDelete(await context.newPage())
-  await context.close()
+test("handles a note submitted before the page's scripts have loaded", async ({ page }) => {
+  const title = `Note ${crypto.randomUUID()}`
+  let releaseScripts = () => {}
+  const scriptsHeld = new Promise<void>((resolve) => (releaseScripts = resolve))
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await scriptsHeld
+    await route.continue()
+  })
+
+  await page.goto("/notes", { waitUntil: "commit" })
+  await page.getByLabel("Title").fill(title)
+  await page.getByRole("button", { name: "Add note" }).click()
+  releaseScripts()
+
+  await expect(page.getByRole("list", { name: "Notes" }).getByText(title)).toBeVisible()
+  await page.getByRole("button", { name: `Delete "${title}"` }).click()
+  await expect(page.getByText(title)).toHaveCount(0)
 })

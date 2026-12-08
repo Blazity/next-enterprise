@@ -58,7 +58,7 @@ With this template you will get all the boilerplate features included:
 The starter takes one approach to each common task and checks it with ESLint, so people and coding agents write code the same way:
 
 * **Feature folders** - each feature lives in `features/<name>/` with its server actions, cached queries, cache tags and components side by side, and is imported only through its `index.ts`. `pnpm gen feature <name>` scaffolds a new one; `features/notes` is a working example.
-* **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`, and submitted by plain forms, so they work before the page's JavaScript loads.
+* **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`, and submitted by forms through its `useStateAction` hook.
 * **Images** - one `Img` component wraps `next/image` with the same props, plus a `native` escape hatch that records why an image skips the optimizer; plain `<img>` and CSS background photos are lint errors, and `unoptimized` is not a prop.
 * **Styling** - `cn()` for computed class names and theme colours only.
 * **No timers in product code** - `setTimeout` and friends are lint errors in `app/` and `features/`, where they usually patch over a state problem; a real need goes through a named hook in `lib/`.

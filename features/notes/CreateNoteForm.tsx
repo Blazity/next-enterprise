@@ -1,11 +1,11 @@
 "use client"
 
-import { useActionState } from "react"
+import { useStateAction } from "next-safe-action/hooks"
 
 import { createNote } from "./actions"
 
 export function CreateNoteForm() {
-  const [result, formAction, isPending] = useActionState(createNote, {})
+  const { formAction, isPending, result } = useStateAction(createNote)
   const titleErrors = result.validationErrors?.fieldErrors.title
   // The form resets after every submit; a title that was not saved is put back so it is not lost.
   const unsaved = result.validationErrors?.values ?? (result.data?.status === "full" ? result.data.values : undefined)
