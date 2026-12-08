@@ -1,8 +1,16 @@
-import { createSafeActionClient, DEFAULT_SERVER_ERROR_MESSAGE } from "next-safe-action"
+import {
+  createSafeActionClient,
+  DEFAULT_SERVER_ERROR_MESSAGE,
+  type FlattenedValidationErrors,
+  flattenValidationErrors,
+} from "next-safe-action"
+import { z } from "zod"
 
 /**
- * An error whose message is safe to show to the user. Throw it from an action for an expected failure
- * ("This note no longer exists"); any other error is logged and replaced by a generic message.
+ * An error whose message is safe to show to the user. Throw it only when an action cannot go on and the
+ * user should know why (for example "Sign in to continue"); any other error is logged and replaced by a
+ * generic message. An outcome the caller is expected to handle, such as a duplicate or a full list, is not
+ * an error: return it from the action as data.
  */
 export class ActionError extends Error {
   override name = "ActionError"
@@ -10,12 +18,18 @@ export class ActionError extends Error {
 
 /**
  * The one action client. Every server action is built from it, so validation, error handling and the
- * result shape are the same everywhere:
+ * result shape are the same everywhere. An action is submitted by a form, so it also works before the
+ * page's JavaScript has loaded:
  *
- *   export const createNote = actionClient.inputSchema(schema).action(async ({ parsedInput }) => ...)
+ *   export const createNote = actionClient
+ *     .inputSchema(formInput(schema), { handleValidationErrorsShape: formErrors })
+ *     .stateAction(async ({ parsedInput }) => ...)
  *
- * Validation errors come back flattened: `result.validationErrors.fieldErrors.<field>` is a list of
- * messages for that field, `formErrors` the messages for the input as a whole.
+ *   const [result, formAction, isPending] = useActionState(createNote, {})
+ *   <form action={formAction}>
+ *
+ * `result.data` is what the action returned, `result.validationErrors` what `formErrors` built and
+ * `result.serverError` a message to show.
  */
 export const actionClient = createSafeActionClient({
   defaultValidationErrorsShape: "flattened",
@@ -25,3 +39,32 @@ export const actionClient = createSafeActionClient({
     return DEFAULT_SERVER_ERROR_MESSAGE
   },
 })
+
+function textFields(form: FormData): Record<string, string> {
+  const fields: Record<string, string> = {}
+  for (const [name, value] of form) {
+    if (typeof value === "string") fields[name] = value
+  }
+  return fields
+}
+
+/** Wraps an action's input schema so it validates the fields of a submitted form. */
+export function formInput<Schema extends z.ZodType>(schema: Schema) {
+  return z.preprocess((input) => (input instanceof FormData ? textFields(input) : input), schema)
+}
+
+/**
+ * The validation errors of a form action: `fieldErrors.<field>` lists the messages for a field,
+ * `formErrors` those for the form as a whole, and `values` holds the submitted text. A form resets after
+ * every submit, so each field takes `defaultValue={result.validationErrors?.values.<field>}` to keep what
+ * the user typed when the input was rejected.
+ */
+export async function formErrors<Errors extends { _errors?: string[] }>(
+  errors: Errors,
+  { clientInput }: { clientInput: unknown }
+): Promise<FlattenedValidationErrors<Errors> & { values: Record<string, string> }> {
+  return {
+    ...flattenValidationErrors(errors),
+    values: clientInput instanceof FormData ? textFields(clientInput) : {},
+  }
+}

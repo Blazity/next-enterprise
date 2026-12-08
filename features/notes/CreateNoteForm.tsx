@@ -1,26 +1,16 @@
 "use client"
 
-import { useAction } from "next-safe-action/hooks"
-import { useRef } from "react"
+import { useActionState } from "react"
 
 import { createNote } from "./actions"
 
 export function CreateNoteForm() {
-  const formRef = useRef<HTMLFormElement>(null)
-  const { execute, isPending, result } = useAction(createNote, {
-    onSuccess: () => formRef.current?.reset(),
-  })
+  const [result, formAction, isPending] = useActionState(createNote, {})
   const titleErrors = result.validationErrors?.fieldErrors.title
 
   return (
-    <form
-      ref={formRef}
-      className="flex flex-col gap-2"
-      onSubmit={(event) => {
-        event.preventDefault()
-        execute({ title: String(new FormData(event.currentTarget).get("title") ?? "") })
-      }}
-    >
+    // The server validates, so the browser's own checks are off and every message has one source.
+    <form action={formAction} noValidate className="flex flex-col gap-2">
       <label htmlFor="note-title" className="font-medium">
         Title
       </label>
@@ -28,8 +18,10 @@ export function CreateNoteForm() {
         <input
           id="note-title"
           name="title"
-          // Read-only while saving, so the reset on success cannot erase text typed in the meantime. readOnly
-          // (unlike disabled) keeps focus in the field after submitting with Enter.
+          // The form resets after every submit; a rejected title is put back so it can be corrected.
+          defaultValue={result.validationErrors?.values.title}
+          // Read-only while saving, so that reset cannot erase text typed in the meantime. readOnly (unlike
+          // disabled) keeps focus in the field after submitting with Enter.
           readOnly={isPending}
           aria-invalid={titleErrors ? true : undefined}
           aria-describedby={titleErrors ? "note-title-error" : undefined}
@@ -42,6 +34,11 @@ export function CreateNoteForm() {
       {titleErrors ? (
         <p id="note-title-error" role="alert" className="text-sm text-red-600">
           {titleErrors.join(" ")}
+        </p>
+      ) : null}
+      {result.data?.status === "full" ? (
+        <p role="alert" className="text-sm text-red-600">
+          The list is full. Delete a note to add another.
         </p>
       ) : null}
       {result.serverError ? (
