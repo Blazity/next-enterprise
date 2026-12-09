@@ -8,7 +8,7 @@ import * as fs from "fs"
 import project from "./lint/plugin.mjs"
 
 // Application source the project conventions apply to. Config files and scripts at the root are excluded.
-const SOURCE_FILES = ["app/**", "features/**", "components/**", "lib/**", "lp-items.tsx", "instrumentation.ts"]
+const SOURCE_FILES = ["app/**", "features/**", "components/**", "lib/**", "instrumentation.ts"]
 const SHARED_FILES = ["components/**", "lib/**"]
 const IMG_COMPONENT = "components/Img.tsx"
 

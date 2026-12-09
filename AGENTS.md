@@ -35,6 +35,7 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
   - `store.ts` (or a database client) owns the data behind async functions, so the storage can change without changing callers; components sit next to it.
 - `components/` and `lib/` are shared code and never import a feature.
 - `features/notes` is a working example of all of the above. To remove it, delete `features/notes/`, `app/notes/` and `e2e/notes.spec.ts`.
+- `features/landing` is the starter's own landing page, rendered by `app/page.tsx`. A new project deletes `features/landing/` and writes its own `app/page.tsx`.
 
 ## Conventions
 
