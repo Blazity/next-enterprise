@@ -16,6 +16,9 @@ export class ActionError extends Error {
   override name = "ActionError"
 }
 
+/** A rejected mutation returns the fields the form can safely restore. */
+export type ActionOutcome<Reason extends string, Values> = { ok: true } | { ok: false; reason: Reason; values: Values }
+
 /**
  * The one action client. Every server action is built from it, so validation, error handling and the
  * result shape are the same everywhere. An action is a state action, submitted by a form:

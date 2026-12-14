@@ -15,7 +15,7 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 ## Run
 
 - `pnpm install`, then `pnpm dev` (http://localhost:3000).
-- Environment variables are declared and validated in `env.mjs`.
+- Installation generates route types. In VS Code, choose the workspace TypeScript version when prompted. Environment variables are declared and validated in `env.mjs`.
 
 ## Before review
 
@@ -25,14 +25,14 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 ## Structure
 
 - `app/` holds routes only. A page composes features and shared components; it does not read data or define actions.
-- `features/<name>/` holds one domain feature, with all its files side by side. Create one with `pnpm gen feature <name>`, then edit it:
-  - `index.ts` is the only file other code may import (`@/features/<name>`).
+- `features/<name>/` holds one domain feature, with UI in `components/` and server modules at the feature root. Create one with `pnpm gen feature <name>`, then edit it:
+  - `components/<name>-section.tsx` defines the public component. Import it directly, for example `import { NotesSection } from "@/features/notes/components/notes-section"`. Other files are private to the feature. Do not create barrels or re-export imports.
   - `actions.ts` is the only place for `"use server"`. Build each action with `actionClient`, `formInput` and `formErrors` from `@/lib/safe-action` and a zod schema, as a `.stateAction(...)`, and call `updateTag` for the cache tags it changes.
   - A form submits it: `const { formAction, isPending, result } = useStateAction(action)` from `next-safe-action/hooks` and `<form action={formAction}>`, never `onSubmit` with `preventDefault`. React replays a submit made before the page's scripts load; the form does not work with JavaScript switched off. For something to do after the action, pass `onSuccess` or `onError` to the hook. Show `result.validationErrors.fieldErrors.<field>` under the field and give the field `defaultValue={result.validationErrors?.values.<field>}`, because a form resets after every submit; an action that turns valid input down returns the values with that outcome for the same reason.
-  - An outcome the form is expected to handle (a duplicate, a full list) is returned from the action as data, for example `{ status: "duplicate" }`. Throw `ActionError` only when the action cannot go on and the user should know why; other errors are logged and shown as a generic message.
+  - An outcome the form is expected to handle (a duplicate, a full list) uses `ActionOutcome<Reason, Values>` from `@/lib/safe-action`. Return `{ ok: true }` or `{ ok: false, reason: "full", values: { title } }`. Only restore fields safe to send back to the browser. Throw `ActionError` only when the action cannot go on and the user should know why; other errors are logged and shown as a generic message.
   - `queries.ts` holds server-only reads. Cache a read with `"use cache"`, `cacheTag` and `cacheLife("max")` only when this feature's actions are the one way the data changes. Data that something else can change (another service, a provider, a shared database) gets a short `cacheLife`, or no `"use cache"` and `await connection()` to be read on every request. Cached reads run during `next build`, so whatever they read must be reachable at build time.
   - `tags.ts` holds the feature's cache tags (a `"use server"` file may only export async functions).
-  - `store.ts` (or a database client) owns the data behind async functions, so the storage can change without changing callers; components sit next to it.
+  - `repository.ts` owns server data access. The example and generator keep data in memory. All visitors to a process share its list, instances can diverge and restarts lose data. Use durable storage with access checks for real data.
 - `components/` and `lib/` are shared code and never import a feature.
 - `features/notes` is a working example of all of the above. To remove it, delete `features/notes/`, `app/notes/` and `e2e/notes.spec.ts`.
 
@@ -40,10 +40,10 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
 
 ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on warnings too.
 
-- Import project files through the `@/` alias (`@/components/Button`). Inside a feature, import its files with `./`; never use `../`.
+- Import application modules through `@/` even within a feature, including in its tests and stories.
 - Read environment variables through `env` from `env.mjs`, never `process.env` directly, so they stay validated.
-- A component is `components/<Name>.tsx`, with its test and stories beside it (`<Name>.test.tsx`, `<Name>.stories.tsx`). The only index file is a feature's entry.
-- Render images with `<Img>` from `@/components/Img`; it takes the props of `next/image` except `unoptimized`. Pass `sizes` when the image uses `fill` or CSS makes it responsive, so the browser does not download a screen-wide file. Use `loading="eager"` for an image visible on first paint, and `preload` only for the single largest image on the page. An image that must skip the optimizer needs `native` with the reason, and is then a plain `<img>`.
+- Use kebab-case filenames for components, hooks and feature modules. Keep tests and stories beside the component (`button.tsx`, `button.test.tsx`, `button.stories.tsx`). Use PascalCase for component exports.
+- Render images with `<Image>` from `@/components/image`; it takes the props of `next/image` except `unoptimized`. Pass `sizes` when the image uses `fill` or CSS makes it responsive, so the browser does not download a screen-wide file. Use `loading="eager"` for an image visible on first paint, and `preload` only for the single largest image on the page. An image that must skip the optimizer needs `native` with the reason, and is then a plain `<img>`.
 - Build class names from more than one string with `cn()` from the `cn` package (`import { cn } from "cn"`), not template literals.
 - Use theme colours (`styles/tailwind.css`, `@theme`), not hex values in classes.
 - Await or handle every promise.
@@ -51,7 +51,7 @@ ESLint enforces these; its messages say what to do instead. `pnpm lint` fails on
 - No timers (`setTimeout`, `setInterval`, `requestAnimationFrame`, `requestIdleCallback`) in `app/` or `features/`. Derive state during render, use `useTransition`, `useOptimistic` or `useDeferredValue`, and CSS for visual delays; a feature that truly needs a timer uses a named hook from `lib/`.
 - Fix a lint error in the code. Inline `eslint-disable` comments have no effect; an exception is a block in `eslint.config.mjs` for the files that need it, with the reason.
 - Leave no TODO, FIXME, HACK or workaround notes. Fix the cause in the same change or track it as an issue; a comment only says why the code is as it is.
-- A hook is `use<Name>.ts` in camelCase, shared ones in `lib/`. Before writing one, use what is there: `useTimedFlag` for a state that reverts after a moment ("Copied"), `useDebouncedCallback` to wait for a pause in typing. A message that only has to disappear is hidden with a CSS animation, not a timer.
+- Shared hooks live in `lib/`. Name the function in camelCase and the file in kebab-case, for example `useCopy` in `use-copy.ts` for clipboard feedback. Reuse `useTimedFlag` for a state that reverts after a moment ("Copied"), `useDebouncedCallback` to wait for a pause in typing. A message that only has to disappear is hidden with a CSS animation, not a timer.
 - To fix a bug in a dependency, run `pnpm patch <package>`, edit the extracted copy, then `pnpm patch-commit <dir>`. The patch lands in `patches/`, is listed under `patchedDependencies` in `pnpm-workspace.yaml` and is recorded in `pnpm-lock.yaml`; commit all three.
 
 ## Tools

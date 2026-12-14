@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { useDebouncedCallback } from "./useDebouncedCallback"
+import { useDebouncedCallback } from "@/lib/use-debounced-callback"
 
 describe("useDebouncedCallback", () => {
   beforeEach(() => vi.useFakeTimers())
