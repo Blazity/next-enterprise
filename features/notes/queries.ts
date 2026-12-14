@@ -2,8 +2,8 @@ import "server-only"
 
 import { cacheLife, cacheTag } from "next/cache"
 
-import { listNotes } from "./store"
-import { NOTES_TAG } from "./tags"
+import { listNotes } from "@/features/notes/repository"
+import { NOTES_TAG } from "@/features/notes/tags"
 
 /**
  * Cached until an action updates the tag. That is correct only because this feature's actions are the one

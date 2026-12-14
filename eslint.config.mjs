@@ -9,28 +9,6 @@ import project from "./lint/plugin.mjs"
 
 // Application source the project conventions apply to. Config files and scripts at the root are excluded.
 const SOURCE_FILES = ["app/**", "features/**", "components/**", "lib/**", "lp-items.tsx", "instrumentation.ts"]
-const SHARED_FILES = ["components/**", "lib/**"]
-const IMG_COMPONENT = "components/Img.tsx"
-
-const PARENT_DIRECTORY = {
-  group: ["../*"],
-  message:
-    "Import project files through the @/ alias, for example @/lib/safe-action. Inside a feature, import its files with ./.",
-}
-const FEATURE_INTERNALS = {
-  group: ["@/features/*/*"],
-  message:
-    "Import a feature only through its entry, for example @/features/notes. If other code needs this file, export it from that feature's index.ts, or move it to components/ or lib/ when several features use it.",
-}
-const APP_IMPORTS = {
-  group: ["@/app", "@/app/*"],
-  message: "Nothing imports from app/. Move the shared code to a feature, components/ or lib/.",
-}
-const SHARED_TO_FEATURE = {
-  group: ["@/features", "@/features/*"],
-  message:
-    "Shared code in components/ and lib/ must not depend on a feature. Pass what it needs as props or arguments, or move the code into the feature.",
-}
 const ENV_MESSAGE = "Read environment variables through `env` from env.mjs, where each one is declared and validated."
 const ENV_PROPERTY = { object: "process", property: "env", message: ENV_MESSAGE }
 // Timers in product code usually patch over an ordering or state problem, and copies of the patch spread.
@@ -41,7 +19,7 @@ const TIMERS = ["setTimeout", "setInterval", "requestAnimationFrame", "requestId
 
 const NEXT_IMAGE = {
   name: "next/image",
-  message: "Render images with <Img> from @/components/Img. It takes the same props as next/image.",
+  message: "Render images with <Image> from @/components/image. It takes the same props as next/image.",
 }
 
 export default defineConfig([
@@ -108,25 +86,20 @@ export default defineConfig([
       ],
     },
   },
-  // Project conventions. Module boundaries: app/ composes features, features use shared code
-  // (components/, lib/), and shared code never depends on a feature. The blocks below restate every
-  // import pattern because a later block replaces a rule's options instead of merging them.
   {
     files: SOURCE_FILES,
     rules: {
       "project/use-server-location": "error",
       "project/no-classname-template": "error",
       "project/no-raw-img": "error",
-      // Replaced by project/no-raw-img, which points to the Img component instead of next/image.
+      // Replaced by project/no-raw-img, which points to the Image component instead of next/image.
       "@next/next/no-img-element": "off",
       "project/no-background-image": "error",
       "project/no-hex-color-class": "error",
       "project/file-layout": "error",
       "import/no-cycle": "error",
-      "no-restricted-imports": [
-        "error",
-        { patterns: [PARENT_DIRECTORY, FEATURE_INTERNALS, APP_IMPORTS], paths: [NEXT_IMAGE] },
-      ],
+      "project/module-boundaries": "error",
+      "no-restricted-imports": ["error", { paths: [NEXT_IMAGE] }],
       "no-restricted-properties": ["error", ENV_PROPERTY],
       "no-restricted-syntax": [
         "error",
@@ -138,26 +111,9 @@ export default defineConfig([
     },
   },
   {
-    files: SHARED_FILES,
-    ignores: [IMG_COMPONENT],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: [PARENT_DIRECTORY, FEATURE_INTERNALS, APP_IMPORTS, SHARED_TO_FEATURE], paths: [NEXT_IMAGE] },
-      ],
-    },
-  },
-  {
-    // The Img component is the one file that may import next/image, and the one place a plain <img> is
-    // rendered: callers reach it only by passing `native` with the reason the optimizer does not apply.
-    files: [IMG_COMPONENT],
-    rules: {
-      "project/no-raw-img": "off",
-      "no-restricted-imports": [
-        "error",
-        { patterns: [PARENT_DIRECTORY, FEATURE_INTERNALS, APP_IMPORTS, SHARED_TO_FEATURE] },
-      ],
-    },
+    // All image policy exceptions live in the wrapper.
+    files: ["components/image.tsx"],
+    rules: { "project/no-raw-img": "off", "no-restricted-imports": "off" },
   },
   {
     // Repeats the process.env entry because this block replaces the rule's options for these files.

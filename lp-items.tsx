@@ -257,7 +257,7 @@ export const LP_GRID_ITEMS = [
     ),
   },
   {
-    title: "Radix UI",
+    title: "Base UI",
     description: "Headless UI components for endless customization.",
     icon: (
       <svg

@@ -46,7 +46,7 @@ With this template you will get all the boilerplate features included:
 * [Observability](https://opentelemetry.io/) - Open Telemetry integration
 * [Absolute imports](https://nextjs.org/docs/advanced-features/module-path-aliases) - Simplified import structure
 * [Health checks](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) - Kubernetes-compatible monitoring
-* [Radix UI](https://www.radix-ui.com/) - Headless components for customization
+* [Base UI](https://base-ui.com/react/overview/quick-start) - Headless components for customization
 * [CVA](http://cva.style/) (Class Variance Authority) - Consistent design system creation
 * [Renovate BOT](https://www.whitesourcesoftware.com/free-developer-tools/renovate) - Automated dependency and security updates
 * Component relationship tools - Graph for managing coupling and cohesion
@@ -57,15 +57,23 @@ With this template you will get all the boilerplate features included:
 
 The starter takes one approach to each common task and checks it with ESLint, so people and coding agents write code the same way:
 
-* **Feature folders** - each feature lives in `features/<name>/` with its server actions, cached queries, cache tags and components side by side, and is imported only through its `index.ts`. `pnpm gen feature <name>` scaffolds a new one; `features/notes` is a working example.
+* **Feature folders** - run `pnpm gen feature team-members` to scaffold a feature. Its public component lives in `features/team-members/components/team-members-section.tsx`. Import it directly. Actions, queries, cache tags and the repository stay private to the feature.
 * **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`, and submitted by forms through its `useStateAction` hook.
-* **Images** - one `Img` component wraps `next/image` with the same props, plus a `native` escape hatch that records why an image skips the optimizer; plain `<img>` and CSS background photos are lint errors, and `unoptimized` is not a prop.
+* **Images** - one `Image` component wraps `next/image` with the same props, plus a `native` escape hatch that records why an image skips the optimizer; plain `<img>` and CSS background photos are lint errors, and `unoptimized` is not a prop.
 * **Styling** - `cn()` for computed class names and theme colours only.
 * **No timers in product code** - `setTimeout` and friends are lint errors in `app/` and `features/`, where they usually patch over a state problem; a real need goes through a named hook in `lib/`.
-* **Boundaries** - no `../` imports, shared code never depends on a feature, and environment variables are read only through `env.mjs`.
+* **Boundaries** - use `@/` imports throughout application code and kebab-case filenames for components and hooks. Shared modules never import features. Read environment variables through `env.mjs`.
 * **No local exceptions** - inline `eslint-disable` comments have no effect, so every exception sits in `eslint.config.mjs` with its reason, and TODO, FIXME, HACK or workaround notes are lint errors.
 
 `pnpm lint` fails on warnings as well as errors. See `AGENTS.md` for the full list.
+
+### Try the Notes example
+
+Run `pnpm install` and `pnpm dev`, then open [/notes](http://localhost:3000/notes). Installation generates route types. In VS Code, select the workspace TypeScript version when prompted.
+
+The list renders on the server. Server actions validate submissions and refresh cached reads. Expected rejections use a typed `ActionOutcome` so the form can restore a rejected title. Copy uses the browser clipboard.
+
+**This demo is public and temporary.** Anyone reaching the same server process can read or delete its notes. Different instances can show different lists, and restarts clear them. The generator uses the same in-memory pattern. Before storing real data, add access checks, durable storage and a cache policy appropriate for that data. To remove the demo, delete `app/notes/`, `features/notes/` and `e2e/notes.spec.ts`.
 
 ### AI coding agents
 

@@ -2,8 +2,8 @@
 /**
  * Scaffolds project code in the shape the lint rules expect.
  *
- *   pnpm gen feature <name>   creates features/<name>/ with a store, cache tags, a cached query, a form
- *                             action, a server component, a public index.ts and a passing unit test.
+ *   pnpm gen feature <name>   creates features/<name>/ with a repository, cache tags, a cached query, a form
+ *                             action, a public server component and a passing unit test.
  *
  * <name> is kebab-case, for example `invoices` or `team-members`.
  */
@@ -38,7 +38,7 @@ const files = {
 // after a change. They live here because a "use server" file may only export async functions.
 export const ${tag} = "${name}"
 `,
-  "store.ts": `import "server-only"
+  "repository.ts": `import "server-only"
 
 /**
  * ${pascal} are kept in memory, per server process. The functions are async and are the only way to reach
@@ -55,17 +55,18 @@ export async function list${pascal}(): Promise<${pascal}Item[]> {
   return [...items.values()]
 }
 
-export async function add${pascal}Item(name: string): Promise<${pascal}Item> {
+export async function add${pascal}Item(name: string): Promise<${pascal}Item | null> {
+  if (items.size >= 100) return null
   const item: ${pascal}Item = { id: crypto.randomUUID(), name }
   items.set(item.id, item)
   return item
 }
 `,
-  "store.test.ts": `import { describe, expect, it } from "vitest"
+  "repository.test.ts": `import { describe, expect, it } from "vitest"
 
-import { add${pascal}Item, list${pascal} } from "./store"
+import { add${pascal}Item, list${pascal} } from "@/features/${name}/repository"
 
-describe("${name} store", () => {
+describe("${name} repository", () => {
   it("lists added items", async () => {
     const item = await add${pascal}Item("First")
 
@@ -77,8 +78,8 @@ describe("${name} store", () => {
 
 import { cacheLife, cacheTag } from "next/cache"
 
-import { list${pascal} } from "./store"
-import { ${tag} } from "./tags"
+import { list${pascal} } from "@/features/${name}/repository"
+import { ${tag} } from "@/features/${name}/tags"
 
 /**
  * Cached until an action updates the tag, which is correct only while this feature's actions are the one
@@ -97,25 +98,27 @@ export async function get${pascal}() {
 import { updateTag } from "next/cache"
 import { z } from "zod"
 
-import { actionClient, formErrors, formInput } from "@/lib/safe-action"
-
-import { add${pascal}Item } from "./store"
-import { ${tag} } from "./tags"
+import { add${pascal}Item } from "@/features/${name}/repository"
+import { ${tag} } from "@/features/${name}/tags"
+import { actionClient, type ActionOutcome, formErrors, formInput } from "@/lib/safe-action"
 
 const create${pascal}ItemSchema = z.object({
-  name: z.string().trim().min(1, "Enter a name."),
+  name: z.string().trim().min(1, "Enter a name.").max(120),
 })
+
+type CreateOutcome = ActionOutcome<"full", z.infer<typeof create${pascal}ItemSchema>>
 
 // Submit it from a form: const { formAction, isPending, result } = useStateAction(create${pascal}Item)
 export const create${pascal}Item = actionClient
   .inputSchema(formInput(create${pascal}ItemSchema), { handleValidationErrorsShape: formErrors })
-  .stateAction(async ({ parsedInput }) => {
-    await add${pascal}Item(parsedInput.name)
+  .stateAction(async ({ parsedInput }): Promise<CreateOutcome> => {
+    const item = await add${pascal}Item(parsedInput.name)
+    if (!item) return { ok: false, reason: "full", values: parsedInput }
     updateTag(${tag})
-    return { status: "created" as const }
+    return { ok: true }
   })
 `,
-  [`${pascal}Section.tsx`]: `import { get${pascal} } from "./queries"
+  [`components/${name}-section.tsx`]: `import { get${pascal} } from "@/features/${name}/queries"
 
 export async function ${pascal}Section() {
   const items = await get${pascal}()
@@ -133,10 +136,6 @@ export async function ${pascal}Section() {
   )
 }
 `,
-  "index.ts": `// The ${name} feature's public entry. Code outside features/${name} imports only from here.
-export { create${pascal}Item } from "./actions"
-export { ${pascal}Section } from "./${pascal}Section"
-`,
 }
 
 for (const [file, content] of Object.entries(files)) {
@@ -145,4 +144,6 @@ for (const [file, content] of Object.entries(files)) {
   fs.writeFileSync(target, content)
   console.log(`created features/${name}/${file}`)
 }
-console.log(`\nRender <${pascal}Section /> from a page in app/ by importing it from "@/features/${name}".`)
+console.log(
+  `\nRender <${pascal}Section /> from a page in app/ by importing it from "@/features/${name}/components/${name}-section".`
+)

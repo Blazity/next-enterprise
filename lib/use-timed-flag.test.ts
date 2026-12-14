@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { useTimedFlag } from "./useTimedFlag"
+import { useTimedFlag } from "@/lib/use-timed-flag"
 
 describe("useTimedFlag", () => {
   beforeEach(() => vi.useFakeTimers())

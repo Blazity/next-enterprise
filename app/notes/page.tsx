@@ -1,15 +1,11 @@
-import { Metadata } from "next"
+import type { Metadata } from "next"
+import { NotesSection } from "@/features/notes/components/notes-section"
 
-import { NotesSection } from "@/features/notes"
-
-export const metadata: Metadata = {
-  title: "Notes",
-}
+export const metadata: Metadata = { title: "Notes" }
 
 export default function NotesPage() {
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-8 px-4 py-16">
-      <h1 className="text-4xl font-bold">Notes</h1>
+    <main className="mx-auto max-w-3xl px-5 py-12 text-neutral-900 sm:px-8 sm:py-24">
       <NotesSection />
     </main>
   )

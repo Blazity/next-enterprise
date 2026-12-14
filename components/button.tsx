@@ -1,5 +1,4 @@
 import { cva, type VariantProps } from "class-variance-authority"
-
 import { cn } from "cn"
 
 const button = cva(
@@ -14,6 +13,7 @@ const button = cva(
     "uppercase",
     "tracking-wide",
     "transition-colors",
+    "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-4",
   ],
   {
     variants: {
@@ -34,15 +34,10 @@ const button = cva(
   }
 )
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLAnchorElement>, VariantProps<typeof button> {
-  underline?: boolean
+export interface ButtonProps extends React.ComponentPropsWithRef<"a">, VariantProps<typeof button> {
   href: string
 }
 
 export function Button({ className, intent, size, underline, ...props }: ButtonProps) {
-  return (
-    <a className={cn(button({ intent, size, className, underline }))} {...props}>
-      {props.children}
-    </a>
-  )
+  return <a className={cn(button({ intent, size, className, underline }))} {...props} />
 }

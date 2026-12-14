@@ -1,32 +1,20 @@
-import { describe, expect, it } from "vitest"
+import { expect, it } from "vitest"
 import { z } from "zod"
+import { actionClient, formErrors, formInput } from "@/lib/safe-action"
 
-import { formErrors, formInput } from "./safe-action"
+const schema = z.object({ title: z.string().trim().min(1, "Enter a title."), cover: z.instanceof(File) })
+const upload = actionClient
+  .inputSchema(formInput(schema), { handleValidationErrorsShape: formErrors })
+  .stateAction(async ({ parsedInput }) => ({ title: parsedInput.title, filename: parsedInput.cover.name }))
 
-describe("formInput", () => {
-  it("validates the fields of a posted form, files included", () => {
-    const schema = formInput(z.object({ title: z.string().min(1), cover: z.instanceof(File) }))
-    const form = new FormData()
-    form.set("title", "Hello")
-    form.set("cover", new File(["x"], "cover.png"))
+it("parses a form with a file and returns only text for correction when validation fails", async () => {
+  const form = new FormData()
+  form.set("title", "  ")
+  form.set("cover", new File(["x"], "cover.png"))
+  const rejected = await upload({}, form)
+  expect(rejected.validationErrors?.fieldErrors.title).toEqual(["Enter a title."])
+  expect(rejected.validationErrors?.values).toEqual({ title: "  " })
 
-    expect(schema.parse(form)).toMatchObject({ title: "Hello" })
-    expect(schema.safeParse(new FormData()).success).toBe(false)
-  })
-})
-
-describe("formErrors", () => {
-  it("returns the messages per field and the submitted text, without files", async () => {
-    const form = new FormData()
-    form.set("title", "")
-    form.set("cover", new File(["x"], "cover.png"))
-
-    const errors = { _errors: ["Try again."], title: { _errors: ["Enter a title."] } }
-
-    expect(await formErrors(errors, { clientInput: form })).toEqual({
-      formErrors: ["Try again."],
-      fieldErrors: { title: ["Enter a title."] },
-      values: { title: "" },
-    })
-  })
+  form.set("title", "  Cover  ")
+  expect((await upload({}, form)).data).toEqual({ title: "Cover", filename: "cover.png" })
 })

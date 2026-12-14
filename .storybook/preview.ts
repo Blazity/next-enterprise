@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/nextjs"
 
-import "../styles/tailwind.css"
+import "@/styles/tailwind.css"
 
 const preview: Preview = {
   parameters: {

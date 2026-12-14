@@ -19,6 +19,7 @@ test("adds, validates and deletes a note", async ({ page }) => {
   const notes = page.getByRole("list", { name: "Notes" })
   await expect(notes.getByText(title)).toBeVisible()
   await expect(page.getByLabel("Title")).toHaveValue("")
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0)
 
   await page.reload()
   await expect(notes.getByText(title)).toBeVisible()

@@ -1,4 +1,4 @@
-import NextImage, { type ImageProps } from "next/image"
+import NextImage, { type ImageProps as NextImageProps } from "next/image"
 import type { ImgHTMLAttributes } from "react"
 
 /**
@@ -16,14 +16,16 @@ type NativeImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 }
 
 // `unoptimized` is left out: it skips the optimizer without a recorded reason, which is what `native` is for.
-export type ImgProps = (Omit<ImageProps, "unoptimized"> & { native?: never; unoptimized?: never }) | NativeImageProps
+export type ImageProps =
+  | (Omit<NextImageProps, "unoptimized"> & { native?: never; unoptimized?: never })
+  | NativeImageProps
 
 /**
  * The project's only way to render an image. It takes the props of `next/image` (all but `unoptimized`)
  * and renders it, so images are resized and served in a modern format. Pass `native` with a reason only
  * when the optimizer cannot apply; the image is then a plain `<img>`.
  */
-export function Img(props: ImgProps) {
+export function Image(props: ImageProps) {
   if (props.native !== undefined) {
     const { native, alt, ...rest } = props
     return <img alt={alt} {...rest} data-native={native} />
