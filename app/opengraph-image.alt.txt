@@ -1,0 +1,1 @@
+Next.js Enterprise by Blazity. A starter for teams and coding agents.

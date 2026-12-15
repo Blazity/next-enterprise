@@ -1,0 +1,42 @@
+/* The bright edges of the original artwork catch the light. The plates stay fixed. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (mask-mode: luminance) {
+    .light {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      mask: url("/landing/layers.svg") center / contain no-repeat;
+      mask-mode: luminance;
+    }
+
+    .light::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        61deg,
+        transparent 36%,
+        var(--color-accent) 46%,
+        var(--color-accent-100) 50%,
+        var(--color-accent) 53%,
+        transparent 60%
+      );
+      animation: sweep 10s linear -2.5s infinite;
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    opacity: 0;
+    transform: translate(-32%, 18%);
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(32%, -18%);
+  }
+}

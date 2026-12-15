@@ -41,3 +41,9 @@
     border-color: var(--color-neutral-200, currentColor);
   }
 }
+
+/* The browser exposes the page canvas when it stretches past either end. */
+html:has([data-landing]),
+body:has([data-landing]) {
+  background-color: var(--color-neutral-950);
+}
