@@ -55,9 +55,9 @@ With this template you will get all the boilerplate features included:
 
 ### Conventions, enforced by lint
 
-The starter takes one approach to each common task and checks it with ESLint, so people and coding agents write code the same way:
+Use the [engineering standards index](AGENTS.md#engineering-standards) to choose guidance for your task. ESLint checks the following conventions.
 
-* **Feature folders** - run `pnpm gen feature team-members` to scaffold a feature. Its public component lives in `features/team-members/components/team-members-section.tsx`. Import it directly. Actions, queries, cache tags and the repository stay private to the feature.
+* **Feature folders** - import the public component directly from `features/<name>/components/<name>-section.tsx`. Other modules stay private to the feature.
 * **Server actions** - built with [next-safe-action](https://next-safe-action.dev/) and a zod schema, only in `features/<name>/actions.ts`, and submitted by forms through its `useStateAction` hook.
 * **Images** - one `Image` component wraps `next/image` with the same props, plus a `native` escape hatch that records why an image skips the optimizer; plain `<img>` and CSS background photos are lint errors, and `unoptimized` is not a prop.
 * **Styling** - `cn()` for computed class names and theme colours only.
@@ -65,21 +65,19 @@ The starter takes one approach to each common task and checks it with ESLint, so
 * **Boundaries** - use `@/` imports throughout application code and kebab-case filenames for components and hooks. Shared modules never import features. Read environment variables through `env.mjs`.
 * **No local exceptions** - inline `eslint-disable` comments have no effect, so every exception sits in `eslint.config.mjs` with its reason, and TODO, FIXME, HACK or workaround notes are lint errors.
 
-`pnpm lint` fails on warnings as well as errors. See `AGENTS.md` for the full list.
+`pnpm lint` fails on warnings as well as errors. See the [ESLint configuration](eslint.config.mjs) for the enabled rules.
 
-### Try the Notes example
+### Start a feature
 
-Run `pnpm install` and `pnpm dev`, then open [/notes](http://localhost:3000/notes). Installation generates route types. In VS Code, select the workspace TypeScript version when prompted.
+Run `pnpm install` and `pnpm dev`, then open [localhost:3000](http://localhost:3000). Installation generates route types. In VS Code, select the workspace TypeScript version when prompted.
 
-The list renders on the server. Server actions validate submissions and refresh cached reads. Expected rejections use a typed `ActionOutcome` so the form can restore a rejected title. Copy uses the browser clipboard.
-
-**This demo is public and temporary.** Anyone reaching the same server process can read or delete its notes. Different instances can show different lists, and restarts clear them. The generator uses the same in-memory pattern. Before storing real data, add access checks, durable storage and a cache policy appropriate for that data. To remove the demo, delete `app/notes/`, `features/notes/` and `e2e/notes.spec.ts`.
+Start with the component a page will render. For a static pricing section, that can be just `features/pricing/components/pricing-section.tsx`. Use the [feature guide](agents/modules.md#start-a-feature) to decide when to add data access, forms or caching. The [loading example](agents/loading.md) shows how to keep controls usable while data arrives.
 
 ### AI coding agents
 
 The repository is set up for coding agents such as Claude Code, Codex and Cursor:
 
-* `AGENTS.md` - Project instructions, plus the block Next.js maintains that points agents at the docs bundled with the installed version (`node_modules/next/dist/docs/`). `CLAUDE.md` imports it.
+* [AGENTS.md](AGENTS.md) holds project defaults, checks and an index of the [task guides](agents/). Next.js maintains the pointer to its installed docs. `CLAUDE.md` imports only the index file.
 * `.mcp.json` - The [Next.js DevTools MCP server](https://nextjs.org/docs/app/guides/mcp), which gives agents the running dev server's routes, errors and compilation issues, and [Context7](https://context7.com/) for documentation of other libraries.
 * Storybook's MCP addon - Component documentation for agents while Storybook runs.
 

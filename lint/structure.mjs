@@ -12,7 +12,7 @@ export const fileLayout = {
     type: "suggestion",
     messages: {
       index: "Name the module for what it defines. Import feature sections directly instead of adding an index file.",
-      name: "Use kebab-case for filenames, including tests and stories (note-card.tsx, use-copy.test.ts).",
+      name: "Use kebab-case for filenames, including tests and stories (invoice-card.tsx, use-copy.test.ts).",
       folder: "Move this component up one directory. Keep tests and stories beside it.",
       feature: "Name feature folders in kebab-case and put feature components in features/<name>/components/.",
     },

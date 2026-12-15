@@ -20,21 +20,8 @@ export class ActionError extends Error {
 export type ActionOutcome<Reason extends string, Values> = { ok: true } | { ok: false; reason: Reason; values: Values }
 
 /**
- * The one action client. Every server action is built from it, so validation, error handling and the
- * result shape are the same everywhere. An action is a state action, submitted by a form:
- *
- *   export const createNote = actionClient
- *     .inputSchema(formInput(schema), { handleValidationErrorsShape: formErrors })
- *     .stateAction(async ({ parsedInput }) => ...)
- *
- *   const { formAction, isPending, result } = useStateAction(createNote)
- *   <form action={formAction}>
- *
- * The form needs no submit handler, and React replays a submit made before the page's scripts have loaded.
- * It does not work with JavaScript switched off. `useStateAction` also takes `onSuccess` and `onError`.
- *
- * `result.data` is what the action returned, `result.validationErrors` what `formErrors` built and
- * `result.serverError` a message to show.
+ * All Server Actions share one client so validation and error handling stay consistent.
+ * Only ActionError carries a message intended for the caller.
  */
 export const actionClient = createSafeActionClient({
   defaultValidationErrorsShape: "flattened",
