@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-450 -450 900 900" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#ff4400"/>
+      <stop offset=".23" stop-color="#5d1905"/>
+      <stop offset=".5" stop-color="#ff4500"/>
+      <stop offset=".78" stop-color="#2d1917"/>
+      <stop offset="1" stop-color="#de3d0d"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="5%" y1="4%" x2="77%" y2="100%">
+      <stop stop-color="#ff5c1a"/>
+      <stop offset=".16" stop-color="#ffbb73"/>
+      <stop offset=".27" stop-color="#ff6418"/>
+      <stop offset=".45" stop-color="#ff4900"/>
+      <stop offset=".54" stop-color="#ffa964"/>
+      <stop offset=".74" stop-color="#b52e07"/>
+      <stop offset=".86" stop-color="#ff5d0f"/>
+      <stop offset="1" stop-color="#ffad76"/>
+    </linearGradient>
+    <rect id="plate" x="-207" y="-207" width="414" height="414" rx="47"/>
+  </defs>
+  <g transform="rotate(-29.22)" stroke-width="2.3" stroke="url(#rim)" fill="url(#surface)">
+    <g transform="translate(-205 0) scale(.48 1) rotate(-47.56)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.297" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-197.81 3.08) scale(.48 1) rotate(-46.03)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.308" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-190.61 6.12) scale(.48 1) rotate(-44.5)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.323" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-183.42 9.09) scale(.48 1) rotate(-42.97)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.343" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-176.23 11.95) scale(.48 1) rotate(-41.44)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.367" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-169.04 14.66) scale(.48 1) rotate(-39.92)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.395" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-161.84 17.2) scale(.48 1) rotate(-38.39)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.426" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-154.65 19.52) scale(.48 1) rotate(-36.86)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.461" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-147.46 21.61) scale(.48 1) rotate(-35.33)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.498" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-140.26 23.44) scale(.48 1) rotate(-33.8)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.538" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-133.07 24.98) scale(.48 1) rotate(-32.28)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.579" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-125.88 26.22) scale(.48 1) rotate(-30.75)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.622" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-118.68 27.14) scale(.48 1) rotate(-29.22)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.666" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-111.49 27.73) scale(.48 1) rotate(-27.69)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.71" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-104.3 27.99) scale(.48 1) rotate(-26.17)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.754" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-97.11 27.9) scale(.48 1) rotate(-24.64)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.797" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-89.91 27.48) scale(.48 1) rotate(-23.11)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.839" stroke-opacity="1"/>
+    </g>
+    <g transform="translate(-82.72 26.72) scale(.48 1) rotate(-21.58)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.879" stroke-opacity="0.995"/>
+    </g>
+    <g transform="translate(-75.53 25.64) scale(.48 1) rotate(-20.05)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.916" stroke-opacity="0.969"/>
+    </g>
+    <g transform="translate(-68.33 24.25) scale(.48 1) rotate(-18.53)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.951" stroke-opacity="0.943"/>
+    </g>
+    <g transform="translate(-61.14 22.56) scale(.48 1) rotate(-17)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.983" stroke-opacity="0.918"/>
+    </g>
+    <g transform="translate(-53.95 20.6) scale(.48 1) rotate(-15.47)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.892"/>
+    </g>
+    <g transform="translate(-46.75 18.39) scale(.48 1) rotate(-13.94)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.866"/>
+    </g>
+    <g transform="translate(-39.56 15.95) scale(.48 1) rotate(-12.41)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.841"/>
+    </g>
+    <g transform="translate(-32.37 13.33) scale(.48 1) rotate(-10.89)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.815"/>
+    </g>
+    <g transform="translate(-25.18 10.54) scale(.48 1) rotate(-9.36)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.79"/>
+    </g>
+    <g transform="translate(-17.98 7.62) scale(.48 1) rotate(-7.83)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.764"/>
+    </g>
+    <g transform="translate(-10.79 4.61) scale(.48 1) rotate(-6.3)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.738"/>
+    </g>
+    <g transform="translate(-3.6 1.54) scale(.48 1) rotate(-4.77)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.713"/>
+    </g>
+    <g transform="translate(3.6 -1.54) scale(.48 1) rotate(-3.25)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.687"/>
+    </g>
+    <g transform="translate(10.79 -4.61) scale(.48 1) rotate(-1.72)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.662"/>
+    </g>
+    <g transform="translate(17.98 -7.62) scale(.48 1) rotate(-0.19)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.636"/>
+    </g>
+    <g transform="translate(25.18 -10.54) scale(.48 1) rotate(1.34)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1" stroke-opacity="0.61"/>
+    </g>
+    <g transform="translate(32.37 -13.33) scale(.48 1) rotate(2.86)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="1.0" stroke-opacity="0.585"/>
+    </g>
+    <g transform="translate(39.56 -15.95) scale(.48 1) rotate(4.39)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.97" stroke-opacity="0.559"/>
+    </g>
+    <g transform="translate(46.75 -18.39) scale(.48 1) rotate(5.92)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.937" stroke-opacity="0.534"/>
+    </g>
+    <g transform="translate(53.95 -20.6) scale(.48 1) rotate(7.45)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.901" stroke-opacity="0.508"/>
+    </g>
+    <g transform="translate(61.14 -22.56) scale(.48 1) rotate(8.98)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.862" stroke-opacity="0.482"/>
+    </g>
+    <g transform="translate(68.33 -24.25) scale(.48 1) rotate(10.5)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.822" stroke-opacity="0.457"/>
+    </g>
+    <g transform="translate(75.53 -25.64) scale(.48 1) rotate(12.03)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.779" stroke-opacity="0.431"/>
+    </g>
+    <g transform="translate(82.72 -26.72) scale(.48 1) rotate(13.56)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.736" stroke-opacity="0.405"/>
+    </g>
+    <g transform="translate(89.91 -27.48) scale(.48 1) rotate(15.09)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.692" stroke-opacity="0.38"/>
+    </g>
+    <g transform="translate(97.11 -27.9) scale(.48 1) rotate(16.62)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.648" stroke-opacity="0.354"/>
+    </g>
+    <g transform="translate(104.3 -27.99) scale(.48 1) rotate(18.14)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.594" stroke-opacity="0.329"/>
+    </g>
+    <g transform="translate(111.49 -27.73) scale(.48 1) rotate(19.67)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.513" stroke-opacity="0.303"/>
+    </g>
+    <g transform="translate(118.68 -27.14) scale(.48 1) rotate(21.2)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.439" stroke-opacity="0.277"/>
+    </g>
+    <g transform="translate(125.88 -26.22) scale(.48 1) rotate(22.73)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.372" stroke-opacity="0.252"/>
+    </g>
+    <g transform="translate(133.07 -24.98) scale(.48 1) rotate(24.26)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.313" stroke-opacity="0.226"/>
+    </g>
+    <g transform="translate(140.26 -23.44) scale(.48 1) rotate(25.78)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.26" stroke-opacity="0.201"/>
+    </g>
+    <g transform="translate(147.46 -21.61) scale(.48 1) rotate(27.31)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.215" stroke-opacity="0.175"/>
+    </g>
+    <g transform="translate(154.65 -19.52) scale(.48 1) rotate(28.84)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.175" stroke-opacity="0.149"/>
+    </g>
+    <g transform="translate(161.84 -17.2) scale(.48 1) rotate(30.37)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.141" stroke-opacity="0.124"/>
+    </g>
+    <g transform="translate(169.04 -14.66) scale(.48 1) rotate(31.89)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.111" stroke-opacity="0.098"/>
+    </g>
+    <g transform="translate(176.23 -11.95) scale(.48 1) rotate(33.42)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.085" stroke-opacity="0.072"/>
+    </g>
+    <g transform="translate(183.42 -9.09) scale(.48 1) rotate(34.95)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.062" stroke-opacity="0.047"/>
+    </g>
+    <g transform="translate(190.61 -6.12) scale(.48 1) rotate(36.48)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.041" stroke-opacity="0.021"/>
+    </g>
+    <g transform="translate(197.81 -3.08) scale(.48 1) rotate(38.01)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.02" stroke-opacity="0"/>
+    </g>
+    <g transform="translate(205 -0) scale(.48 1) rotate(39.53)">
+      <use href="#plate" fill="#121418" stroke="#26282a"/>
+      <use href="#plate" fill-opacity="0.0" stroke-opacity="0"/>
+    </g>
+  </g>
+</svg>
