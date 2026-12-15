@@ -1,0 +1,18 @@
+# Tooling
+
+## Configuration and dependencies
+
+- Declare and validate variables in [env.mjs](../env.mjs). Map each in `runtimeEnv` and read it through `env`. Keep `process.env` access inside the configuration.
+- Respect the seven-day release age in [pnpm-workspace.yaml](../pnpm-workspace.yaml). To patch a dependency, run `pnpm patch <package>`, edit the extracted copy and run `pnpm patch-commit <dir>`. Commit the patch in `patches/`, the `patchedDependencies` entry in `pnpm-workspace.yaml` and `pnpm-lock.yaml` together.
+
+## Lint
+
+Fix the cause in code. Inline `eslint-disable` comments have no effect. If a rule genuinely cannot apply, scope the exception in `eslint.config.mjs` to the affected files and explain why.
+
+Keep comments about the reason for the current behaviour. Leave no TODO, FIXME, HACK or workaround notes. Resolve the cause or track it in an issue.
+
+## Local tools
+
+Installation and `pnpm typecheck` generate route types. In VS Code, select the workspace TypeScript version.
+
+Where MCP is available, `next-devtools` reports routes, errors and compilation issues from `pnpm dev`, and `context7` provides library docs. Both are configured in [.mcp.json](../.mcp.json). Storybook's MCP addon serves component docs during `pnpm storybook`.

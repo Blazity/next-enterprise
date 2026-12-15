@@ -14,8 +14,8 @@ const meta: Meta<typeof Button> = {
   args: {
     intent: "primary",
     underline: false,
-    children: "View notes",
-    href: "/notes",
+    children: "Back to home",
+    href: "/",
     size: "lg",
   },
   argTypes: {

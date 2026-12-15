@@ -18,14 +18,14 @@ function violations(filename: string, code: string) {
   return messages.map((message) => message.messageId)
 }
 
-const section = "@/features/notes/components/notes-section"
-const form = "features/notes/components/create-note-form.tsx"
+const section = "@/features/invoices/components/invoices-section"
+const form = "features/invoices/components/create-invoice-form.tsx"
 
 describe("feature boundaries", () => {
   it.each([
-    ["app/notes/page.tsx", section],
+    ["app/invoices/page.tsx", section],
     ["features/projects/components/projects-section.tsx", section],
-    [form, "@/features/notes/actions"],
+    [form, "@/features/invoices/actions"],
     [form, "@/lib/use-copy"],
     [form, "next-safe-action/hooks"],
   ])("lets %s import %s", (file, source) => {
@@ -33,38 +33,38 @@ describe("feature boundaries", () => {
   })
 
   it.each([
-    [form, 'import "./delete-note-button"', "alias"],
+    [form, 'import "./delete-invoice-button"', "alias"],
     [form, 'import "../actions"', "alias"],
     [form, "import(`../actions`)", "alias"],
     [form, 'import "@//features/projects/actions"', "alias"],
-    [form, 'import "@/features/notes/../projects/actions"', "alias"],
-    ["app/page.tsx", 'import "@/features/notes"', "private"],
-    ["app/page.tsx", 'import "@/features/notes/components/create-note-form"', "private"],
+    [form, 'import "@/features/invoices/../projects/actions"', "alias"],
+    ["app/page.tsx", 'import "@/features/invoices"', "private"],
+    ["app/page.tsx", 'import "@/features/invoices/components/create-invoice-form"', "private"],
     [form, 'import("@/features/projects/queries")', "private"],
-    [form, 'import "@/app/notes/page"', "app"],
-    ["lib/read.ts", 'import "@/features/notes/repository"', "shared"],
+    [form, 'import "@/app/invoices/page"', "app"],
+    ["lib/read.ts", 'import "@/features/invoices/repository"', "shared"],
     ["components/list.tsx", `import "${section}"`, "shared"],
-    [form, 'export { createNote } from "@/features/notes/actions"', "barrel"],
-    [form, 'export * from "@/features/notes/actions"', "barrel"],
-    [form, 'import { createNote } from "@/features/notes/actions"; export { createNote }', "barrel"],
+    [form, 'export { createInvoice } from "@/features/invoices/actions"', "barrel"],
+    [form, 'export * from "@/features/invoices/actions"', "barrel"],
+    [form, 'import { createInvoice } from "@/features/invoices/actions"; export { createInvoice }', "barrel"],
   ])("rejects %s using %s", (file, code, id) => {
     expect(violations(file, code)).toEqual([id])
   })
 })
 
 describe("file layout", () => {
-  it.each(["lib/use-copy.test.ts", "components/note-card.stories.tsx", "app/notes/[noteId]/page.tsx", form])(
+  it.each(["lib/use-copy.test.ts", "components/invoice-card.stories.tsx", "app/invoices/[invoiceId]/page.tsx", form])(
     "accepts %s",
     (file) => expect(violations(file, "")).toEqual([])
   )
   it.each([
-    ["app/notes/useDraft.ts", "name"],
+    ["app/invoices/useDraft.ts", "name"],
     ["lib/use-Copy.ts", "name"],
     ["lib/useCopy.test.ts", "name"],
-    ["components/NoteCard.stories.tsx", "name"],
+    ["components/InvoiceCard.stories.tsx", "name"],
     ["components/card/card.tsx", "folder"],
-    ["features/notes/index.ts", "index"],
-    ["features/notes/create-note-form.tsx", "feature"],
+    ["features/invoices/index.ts", "index"],
+    ["features/invoices/create-invoice-form.tsx", "feature"],
   ])("rejects %s", (file, id) => expect(violations(file, "")).toEqual([id]))
 })
 

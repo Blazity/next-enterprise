@@ -17,7 +17,7 @@ function propertyName(node) {
 }
 
 /**
- * Data is read in server components and actions run from event handlers, so an effect never fetches or
+ * Server reads and client queries own fetching, and forms or events trigger writes. An effect never fetches or
  * calls a server action while it runs. Reported calls: fetch, functions imported from an actions module,
  * and formAction, execute or executeAsync from next-safe-action's hooks. Calls inside a function the effect only
  * registers (for example an event listener) run later and are not reported.
@@ -28,7 +28,7 @@ export const noEffectDataFetch = {
     type: "problem",
     messages: {
       noFetch:
-        "Do not fetch data or call server actions from an effect. Read data in a server component through the feature's queries.ts, and run actions from the event handler that triggers them (for example execute() from useAction in onSubmit or onClick).",
+        "Do not fetch data or call server actions from an effect. Read through the feature's server queries or a client query hook. Trigger writes from the form or event that requested them. See agents/interactions.md.",
     },
     schema: [],
   },

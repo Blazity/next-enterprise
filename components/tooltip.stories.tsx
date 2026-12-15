@@ -8,11 +8,11 @@ const meta = {
   parameters: { layout: "centered" },
   args: {
     children: (
-      <Button href="/notes" size="sm">
-        Open notes
+      <Button href="/" size="sm">
+        Home
       </Button>
     ),
-    explainer: "Add, copy and delete notes",
+    explainer: "Go to the home page",
   },
 } satisfies Meta<typeof Tooltip>
 

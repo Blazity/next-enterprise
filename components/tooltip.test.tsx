@@ -7,19 +7,19 @@ import { Tooltip } from "@/components/tooltip"
 it("describes the focused trigger and dismisses on Escape without moving focus", async () => {
   const ref = createRef<HTMLAnchorElement>()
   render(
-    <Tooltip explainer="Manage your notes">
-      <Button ref={ref} href="/notes">
-        Open
+    <Tooltip explainer="Go to the home page">
+      <Button ref={ref} href="/">
+        Home
       </Button>
     </Tooltip>
   )
-  const trigger = screen.getByRole("link", { name: "Open" })
+  const trigger = screen.getByRole("link", { name: "Home" })
   expect(ref.current).toBe(trigger)
   act(() => {
     ref.current?.focus()
   })
-  expect(await screen.findByRole("tooltip")).toHaveTextContent("Manage your notes")
-  expect(trigger).toHaveAccessibleDescription("Manage your notes")
+  expect(await screen.findByRole("tooltip")).toHaveTextContent("Go to the home page")
+  expect(trigger).toHaveAccessibleDescription("Go to the home page")
   fireEvent.keyDown(trigger, { key: "Escape" })
   await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument())
   expect(trigger).toHaveFocus()
