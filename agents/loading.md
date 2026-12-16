@@ -44,6 +44,8 @@ function InvoiceListSkeleton() {
 | Failure                 | Explain what failed and offer recovery.                                                                                                                           |
 | Button action pending   | Show progress on the button and prevent duplicate submissions.                                                                                                    |
 
+Use early returns for blocking failures, initial loading and empty results. Keep the normal result at the end. Separate an empty collection from a filter with no matches. Offer a reset for the latter and preserve any shared summary or retention notice in both filtered views. Keep controls outside these branches so they retain focus.
+
 Give loading one accessible status. Hide decorative shapes from assistive technology and keep them out of the tab order.
 
 Hold the read open in a test. Type a draft, release the read and check that focus and text survive. Check the transition at narrow and wide viewport sizes.

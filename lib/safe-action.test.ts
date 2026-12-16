@@ -24,7 +24,10 @@ it("returns a refused submission as data and accepts a corrected retry", async (
   const save = actionClient
     .inputSchema(formInput(schema), { handleValidationErrorsShape: formErrors })
     .stateAction(async ({ parsedInput: { title, cover } }): Promise<UploadOutcome> => {
-      if (cover.size === 0) return { ok: false, reason: "empty-file", values: { title } }
+      if (cover.size === 0) {
+        return { ok: false, reason: "empty-file", values: { title } }
+      }
+
       return { ok: true }
     })
 

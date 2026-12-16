@@ -5,11 +5,15 @@
 - Declare and validate variables in [env.mjs](../env.mjs). Map each in `runtimeEnv` and read it through `env`. Keep `process.env` access inside the configuration.
 - Respect the seven-day release age in [pnpm-workspace.yaml](../pnpm-workspace.yaml). To patch a dependency, run `pnpm patch <package>`, edit the extracted copy and run `pnpm patch-commit <dir>`. Commit the patch in `patches/`, the `patchedDependencies` entry in `pnpm-workspace.yaml` and `pnpm-lock.yaml` together.
 
+## Formatting
+
+Use braces for control flow and separate `if` statements from surrounding statements with blank lines. Run `pnpm prettier:fix` to apply the block fixes and Prettier to code. `pnpm format` also formats Markdown. CI checks the code with `pnpm prettier`. Standalone Prettier preserves blank lines but does not insert them.
+
 ## Lint
 
 Fix the cause in code. Inline `eslint-disable` comments have no effect. If a rule genuinely cannot apply, scope the exception in `eslint.config.mjs` to the affected files and explain why.
 
-Keep comments about the reason for the current behaviour. Leave no TODO, FIXME, HACK or workaround notes. Resolve the cause or track it in an issue.
+Leave no TODO, FIXME, HACK or workaround notes. Resolve the cause or track it in an issue.
 
 ## Local tools
 

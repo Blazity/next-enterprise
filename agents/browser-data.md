@@ -10,4 +10,6 @@ Use [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/over
 
 ## Check identity changes
 
+When multiple screens need the signed-in identity, let one session boundary own the read, refresh and expired-session redirect. Give consumers the verified identity and actions they need. See [feature ownership](modules.md#when-several-screens-share-a-capability). Check access again at every protected server read and write. Keep public sign-in outside the redirect handler so a refusal cannot send the page back to itself.
+
 When switching accounts, clear private results and drafts before showing the new account. Cancel pending reads and ignore late replies from the previous identity. Test by switching while a request is pending and delivering the old reply last. Check both the visible result and the next refresh.
