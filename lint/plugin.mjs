@@ -1,6 +1,7 @@
 // Project-specific lint rules. Each message says what to do instead, so a coding agent can fix the
 // problem from the lint output alone.
 
+import { noExportedStyles } from "./component-styles.mjs"
 import { noEffectDataFetch } from "./no-effect-data-fetch.mjs"
 import { noBackgroundImage, noClassNameTemplate, noHexColorClass, noRawImg } from "./presentation.mjs"
 import { fileLayout, moduleBoundaries } from "./structure.mjs"
@@ -101,6 +102,7 @@ const plugin = {
     "use-server-location": useServerLocation,
     "no-classname-template": noClassNameTemplate,
     "no-raw-img": noRawImg,
+    "no-exported-styles": noExportedStyles,
     "no-background-image": noBackgroundImage,
     "no-hex-color-class": noHexColorClass,
     "file-layout": fileLayout,

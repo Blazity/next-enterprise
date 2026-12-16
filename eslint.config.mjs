@@ -1,10 +1,11 @@
-import { defineConfig, globalIgnores } from "eslint/config"
+import { defineConfig } from "eslint/config"
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
 import prettier from "eslint-config-prettier/flat"
 import storybook from "eslint-plugin-storybook"
 import * as fs from "fs"
 
+import ignores from "./lint/ignores.mjs"
 import project from "./lint/plugin.mjs"
 
 // Application source the project conventions apply to. Config files and scripts at the root are excluded.
@@ -14,7 +15,7 @@ const ENV_PROPERTY = { object: "process", property: "env", message: ENV_MESSAGE 
 // Timers in product code usually patch over an ordering or state problem, and copies of the patch spread.
 const PRODUCT_FILES = ["app/**", "features/**"]
 const TIMER_MESSAGE =
-  "Do not use timers in app/ or features/; they usually hide an ordering or state problem. Derive the value during render, use useTransition or useOptimistic for pending UI, useDeferredValue instead of a debounce, and CSS transitions for visual delays. If the feature truly needs a timer, use a hook from lib/: useTimedFlag for a state that reverts after a moment, useDebouncedCallback to wait for a pause in typing. Add a new named hook there only for a case those do not cover (for example polling)."
+  "Do not use timers in app/ or features/; they usually hide an ordering or state problem. Derive the value during render, use useTransition or useOptimistic for pending UI, useDeferredValue instead of a debounce, and CSS transitions for visual delays. If the feature truly needs a timer, use a hook from lib/timing/: useTimedFlag for a state that reverts after a moment, useDebouncedCallback to wait for a pause in typing. Add a new named hook there only for a case those do not cover (for example polling)."
 const TIMERS = ["setTimeout", "setInterval", "requestAnimationFrame", "requestIdleCallback"]
 
 const NEXT_IMAGE = {
@@ -90,6 +91,7 @@ export default defineConfig([
     files: SOURCE_FILES,
     rules: {
       "project/use-server-location": "error",
+      "project/no-exported-styles": "error",
       "project/no-classname-template": "error",
       "project/no-raw-img": "error",
       // Replaced by project/no-raw-img, which points to the Image component instead of next/image.
@@ -148,18 +150,7 @@ export default defineConfig([
   },
   // Turns off stylistic rules that Prettier owns. Keep it last.
   prettier,
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-    // Project output:
-    "coverage/**",
-    "storybook-static/**",
-    "playwright-report/**",
-    "test-results/**",
-  ]),
+  ignores,
 ])
 
 function getDirectoriesToSort() {

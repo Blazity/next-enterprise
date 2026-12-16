@@ -14,29 +14,32 @@ Run `pnpm install`, then `pnpm dev` at http://localhost:3000.
 
 ## Project defaults
 
-- Pages in `app/` compose features. Keep reads and actions in the feature. Shared `components/` and `lib/` never import features.
+- Give each destination a route in `app/`. Put shared navigation in a layout. Use `next/link` and `next/navigation`.
+- Pages compose features. Keep related UI, reads, actions and rules together by capability. Shared `components/` and `lib/` never import features.
 - Start with server reads and Server Actions. Use TanStack Query when the browser must manage shared, changing server data. Give each result one owner for refreshes.
 - Call named operations from the UI. Keep service paths, payloads and cache keys out of components.
 - Import directly through `@/`. Read configuration through `env.mjs`. Handle every promise.
 
 ## Engineering standards
 
-Read only the guides that match the change. Combine rows as needed. For polling, read **Browser data**. If the poll calls a new endpoint, also read **API clients**.
+Read only the guides that match the change. Combine rows as needed. For sessions or polling, read **Browser data**. If the poll calls a new endpoint, also read **API clients**.
 
 | When you change                                | Read                                               |
 | ---------------------------------------------- | -------------------------------------------------- |
-| Application type or where work runs            | [Application design](agents/application-design.md) |
-| New features, module boundaries or shared code | [Modules](agents/modules.md)                       |
+| Routes, layouts or where work runs             | [Application design](agents/application-design.md) |
+| Features, auth or shared module boundaries     | [Modules](agents/modules.md)                       |
 | Service calls, payloads or API errors          | [API clients](agents/api-clients.md)               |
 | Storage, server reads or cache tags            | [Server data](agents/server-data.md)               |
 | Form submission, validation or Server Actions  | [Forms](agents/forms.md)                           |
 | Shared client queries, polling or invalidation | [Browser data](agents/browser-data.md)             |
 | Suspense, skeletons or refresh feedback        | [Loading states](agents/loading.md)                |
-| State, hooks, effects or timers                | [Interactions](agents/interactions.md)             |
+| State, URL params, hooks, effects or timers    | [Interactions](agents/interactions.md)             |
 | Component markup, styling or stories           | [Components](agents/components.md)                 |
 | Images, sizing or preloading                   | [Images](agents/images.md)                         |
-| Environment, dependencies, lint or dev tools   | [Tooling](agents/tooling.md)                       |
+| Formatting, lint, env, dependencies or tools   | [Tooling](agents/tooling.md)                       |
 
 ## Before review
 
-Test the changed behaviour. Run `pnpm lint` (zero warnings), `pnpm prettier`, `pnpm typecheck`, `pnpm test --run` and `pnpm build`. For page or route changes, also run `pnpm e2e:headless`.
+Test what a user or caller would notice if the change broke. Skip assertions that only repeat markup, class lists or copy. Comment on constraints a reader cannot infer from the code.
+
+Run `pnpm lint` (zero warnings), `pnpm prettier`, `pnpm typecheck`, `pnpm test --run` and `pnpm build`. For page or route changes, also run `pnpm e2e:headless`.
