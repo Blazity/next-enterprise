@@ -42,6 +42,7 @@ describe("feature boundaries", () => {
     ["app/page.tsx", 'import "@/features/invoices/components/create-invoice-form"', "private"],
     [form, 'import("@/features/projects/queries")', "private"],
     [form, 'import "@/app/invoices/page"', "app"],
+    ["lib/api/billing.ts", 'import "@/features/invoices/repository"', "shared"],
     ["lib/read.ts", 'import "@/features/invoices/repository"', "shared"],
     ["components/list.tsx", `import "${section}"`, "shared"],
     [form, 'export { createInvoice } from "@/features/invoices/actions"', "barrel"],

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useTimedFlag } from "@/lib/use-timed-flag"
+import { useTimedFlag } from "@/lib/timing/use-timed-flag"
 
 export function useCopy() {
   const [copied, showCopied] = useTimedFlag(2000)

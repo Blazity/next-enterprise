@@ -39,5 +39,5 @@ export interface ButtonProps extends React.ComponentPropsWithRef<"a">, VariantPr
 }
 
 export function Button({ className, intent, size, underline, ...props }: ButtonProps) {
-  return <a className={cn(button({ intent, size, className, underline }))} {...props} />
+  return <a className={cn(button({ intent, size, underline }), className)} {...props} />
 }

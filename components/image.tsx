@@ -20,15 +20,11 @@ export type ImageProps =
   | (Omit<NextImageProps, "unoptimized"> & { native?: never; unoptimized?: never })
   | NativeImageProps
 
-/**
- * The project's only way to render an image. It takes the props of `next/image` (all but `unoptimized`)
- * and renders it, so images are resized and served in a modern format. Pass `native` with a reason only
- * when the optimizer cannot apply; the image is then a plain `<img>`.
- */
 export function Image(props: ImageProps) {
   if (props.native !== undefined) {
     const { native, alt, ...rest } = props
     return <img alt={alt} {...rest} data-native={native} />
   }
+
   return <NextImage {...props} />
 }
