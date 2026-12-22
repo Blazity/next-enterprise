@@ -19,7 +19,7 @@
 
 A production-ready template for building enterprise applications with Next.js. This boilerplate provides a solid foundation with carefully selected technologies and ready-to-go infrastructure to help you develop high-quality applications efficiently.
 
-**Built for teams that work with coding agents.** An agent reads a short [guide](agents) for the kind of change it is making. Lint, types and tests then check the work, and the project's lint errors say how to fix it.
+**Built for teams that work with coding agents.** An agent reads a short guide for the kind of change it is making. Lint, types and tests then check the work, and the project's lint errors say how to fix it.
 
 ## Motivation
 
@@ -36,7 +36,7 @@ Open Claude Code, Codex, Cursor or another coding agent in the folder where you 
 Clone https://github.com/Blazity/next-enterprise into a new folder, delete its Git history and turn it into my own project. Read its AGENTS.md first.
 ```
 
-The agent asks what you are building and follows the [new project guide](agents/new-project.md). It replaces the Blazity branding, builds a first page and runs every check. From then on, [`AGENTS.md`](AGENTS.md) points it to the guide for each task.
+The agent asks what you are building, replaces the Blazity branding, builds a first page and runs every check. To see how the project guides agents after that, read [AI Coding Agents](https://docs.blazity.com/next-enterprise/development/ai-agents) in the docs.
 
 To set it up by hand, go to [Run locally](#run-locally).
 
@@ -83,7 +83,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No account, database or API key is required. To add your own code, see [Start a feature](agents/modules.md#start-a-feature).
+Open [localhost:3000](http://localhost:3000). No account, database or API key is required.
 
 ## Check a change
 
