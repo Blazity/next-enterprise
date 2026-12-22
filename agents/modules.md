@@ -28,7 +28,7 @@ Group related shared modules by purpose as they accumulate. Put shared service o
 
 Import the file that defines what you need, such as `@/features/auth/use-session`. Put it in a file named after what it does, so callers do not depend on an unrelated screen.
 
-Keep access checks on the path to the data. Read through `queries.ts` and change through `actions.ts`, where permissions are checked. Only the feature's own queries and actions import its `repository.ts`.
+Keep access checks on the path to the data. Read through `queries.ts` and change through `actions.ts`, where permissions are checked. Outside its tests, only the feature's own queries and actions import `repository.ts`.
 
 ## Choose a boundary
 
