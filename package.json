@@ -53,6 +53,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-links": "^10.6.9",
