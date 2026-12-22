@@ -17,7 +17,7 @@
 
 A production-ready template for building enterprise applications with Next.js. This boilerplate provides a solid foundation with carefully selected technologies and ready-to-go infrastructure to help you develop high-quality applications efficiently.
 
-It is also built for coding agents. Short [task guides](agents) explain how to structure a change. Lint, types and tests check the result, whoever wrote it.
+**Built for teams that work with coding agents.** An agent reads a short [guide](agents) for the kind of change it is making. Lint, types and tests then check the work, and the project's lint errors say how to fix it.
 
 ## Motivation
 
@@ -26,9 +26,55 @@ While most Next.js boilerplates focus on individual developer needs with excessi
 > [!NOTE]
 > **Blazity** is a group of Next.js architects. We help organizations architect, optimize, and deploy high-performance Next.js applications at scale. Contact us at [contact@blazity.com](mailto:contact@blazity.com) if you’d like to talk about your project.
 
+## Start with a coding agent
+
+Open Claude Code, Codex, Cursor or another coding agent in the folder where you keep your projects and paste this prompt.
+
+```text
+Clone https://github.com/Blazity/next-enterprise into a new folder, delete its Git history and turn it into my own project. Read its AGENTS.md first.
+```
+
+The agent asks what you are building and follows the [new project guide](agents/new-project.md). It replaces the Blazity branding, builds a first page and runs every check.
+
+To set it up by hand, go to [Run locally](#run-locally).
+
+## What's included
+
+| Area                 | What you get                                                                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **App**              | Next.js 16 App Router, React 19, strict TypeScript, Cache Components                                                         |
+| **Interface**        | Tailwind CSS 4, Base UI, Storybook                                                                                           |
+| **Forms and config** | next-safe-action, Zod, validated environment variables                                                                       |
+| **Tests**            | Vitest, React Testing Library, Playwright                                                                                    |
+| **Operations**       | OpenTelemetry, health check, bundle analysis on pull requests                                                                |
+| **Dependencies**     | A [seven-day wait](pnpm-workspace.yaml) before a new release can be installed, and Renovate pull requests for security fixes |
+
+<details>
+<summary><strong>All integrated features</strong></summary>
+
+- [Next.js 16](https://nextjs.org/) - App Router with Turbopack, Cache Components and Partial Prefetching
+- [Tailwind CSS v4](https://tailwindcss.com/) - Utility-first CSS framework for efficient UI development
+- [ESLint 9](https://eslint.org/) with `eslint-config-next` and [Prettier](https://prettier.io/) - Code consistency and error prevention
+- [Corepack](https://github.com/nodejs/corepack) & [pnpm](https://pnpm.io/) as the package manager - For project management without compromises
+- [Strict TypeScript](https://www.typescriptlang.org/) - Enhanced type safety with carefully crafted config and [ts-reset](https://github.com/total-typescript/ts-reset) library
+- [GitHub Actions](https://github.com/features/actions) - Pre-configured workflows for checks, browser tests and bundle size tracking
+- Lighthouse performance score of 100 on desktop - Measured on the starter's own page
+- [Bundle analyzer](https://nextjs.org/docs/app/guides/package-bundling) - `pnpm analyze` opens the Turbopack bundle analyzer
+- Testing suite - [Vitest](https://vitest.dev), [React Testing Library](https://testing-library.com/react), and [Playwright](https://playwright.dev/) for comprehensive testing
+- [Storybook 10](https://storybook.js.org/) - Component development, documentation, smoke and acceptance tests
+- [Conventional commits](https://www.conventionalcommits.org/) - Standardized commit history management
+- [Observability](https://opentelemetry.io/) - Open Telemetry integration
+- [Health checks](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) - Kubernetes-compatible monitoring
+- [Base UI](https://base-ui.com/react/overview/quick-start) and [CVA](https://cva.style/) - Headless components and typed variants for your design system
+- [Renovate BOT](https://docs.renovatebot.com/) - Automated security updates
+- Component relationship tools - Graph for managing coupling and cohesion
+- [T3 Env](https://env.t3.gg/) - Streamlined environment variable management
+
+</details>
+
 ## Run locally
 
-Create a repository from the template and clone it. Use the same versions as CI, [Node.js 24](.github/nodejs.version) and [pnpm 12](package.json).
+[Create a repository](https://github.com/Blazity/next-enterprise/generate) from the starter and clone it. Use the same versions as CI, [Node.js 24](.github/nodejs.version) and [pnpm 12](package.json).
 
 ```sh
 pnpm install
@@ -39,7 +85,12 @@ Open [localhost:3000](http://localhost:3000). No account, database or API key is
 
 ## Build your first feature
 
-A feature is a folder named after what it does. Start with the one component a page will render, in `features/pricing/components/pricing-section.tsx`.
+A feature is a folder named after what it does. Pages render its one public component, and everything else in the folder stays private.
+
+<details>
+<summary><strong>Add a pricing page by hand</strong></summary>
+
+Start with the one component a page will render, in `features/pricing/components/pricing-section.tsx`.
 
 ```tsx
 export function PricingSection() {
@@ -74,11 +125,15 @@ That is a complete feature. Add a file when the work calls for it.
 | Another service's API       | `lib/api/<capability>.ts`         | [API clients](agents/api-clients.md)   |
 | Live updates in the browser | Query options beside the API call | [Browser data](agents/browser-data.md) |
 
-## Work with a coding agent
+</details>
 
-[`AGENTS.md`](AGENTS.md) is short on purpose. It holds the project defaults and points the agent to the guide for the task at hand. [`CLAUDE.md`](CLAUDE.md) imports the same file.
+## How agents work here
 
-When a change breaks a convention, the lint error says what to do instead. Here a page reaches into a feature's private data module.
+1. **Project defaults.** [`AGENTS.md`](AGENTS.md) is short on purpose. It holds the defaults every change follows and sends the agent to the Next.js docs that ship with the installed version. [`CLAUDE.md`](CLAUDE.md) imports the same file.
+2. **One guide per task.** The index in `AGENTS.md` matches each kind of change to a [task guide](agents), so the agent reads what the task needs and skips the rest.
+3. **Checks that explain themselves.** When a change breaks a convention, the lint error says what to do instead.
+
+Here a page reaches into a feature's private data module.
 
 > Import this feature through `@/features/invoices/components/invoices-section`. Keep its other files private
 
@@ -89,45 +144,7 @@ When a change breaks a convention, the lint error says what to do instead. Here 
 
 Inline `eslint-disable` comments have no effect. An exception goes in [`eslint.config.mjs`](eslint.config.mjs) with its reason, where a reviewer will see it.
 
-[`.mcp.json`](.mcp.json) connects agents to the running Next.js dev server and to library documentation. Storybook's MCP addon serves component docs while it runs.
-
-## What's included
-
-| Area                 | What you get                                                                                                                 |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| **App**              | Next.js 16 App Router, React 19, strict TypeScript, Cache Components                                                         |
-| **Interface**        | Tailwind CSS 4, Base UI, Storybook                                                                                           |
-| **Forms and config** | next-safe-action, Zod, validated environment variables                                                                       |
-| **Tests**            | Vitest, React Testing Library, Playwright                                                                                    |
-| **Operations**       | OpenTelemetry, health check, bundle analysis on pull requests                                                                |
-| **Dependencies**     | A [seven-day wait](pnpm-workspace.yaml) before a new release can be installed, and Renovate pull requests for security fixes |
-
-<details>
-<summary><strong>All integrated features</strong></summary>
-
-- [Next.js 16](https://nextjs.org/) - App Router with Turbopack, Cache Components and Partial Prefetching
-- [Tailwind CSS v4](https://tailwindcss.com/) - Utility-first CSS framework for efficient UI development
-- [ESLint 9](https://eslint.org/) with `eslint-config-next` and [Prettier](https://prettier.io/) - Code consistency and error prevention
-- [Corepack](https://github.com/nodejs/corepack) & [pnpm](https://pnpm.io/) as the package manager - For project management without compromises
-- [Strict TypeScript](https://www.typescriptlang.org/) - Enhanced type safety with carefully crafted config and [ts-reset](https://github.com/total-typescript/ts-reset) library
-- [GitHub Actions](https://github.com/features/actions) - Pre-configured workflows for checks, browser tests and bundle size tracking
-- Lighthouse performance score of 100 on desktop - Measured on the starter's own page
-- [Bundle analyzer](https://nextjs.org/docs/app/guides/package-bundling) - `pnpm analyze` opens the Turbopack bundle analyzer
-- Testing suite - [Vitest](https://vitest.dev), [React Testing Library](https://testing-library.com/react), and [Playwright](https://playwright.dev/) for comprehensive testing
-- [Storybook 10](https://storybook.js.org/) - Component development and documentation
-- Advanced testing - Smoke and acceptance testing capabilities
-- [Conventional commits](https://www.conventionalcommits.org/) - Standardized commit history management
-- [Observability](https://opentelemetry.io/) - Open Telemetry integration
-- [Absolute imports](https://nextjs.org/docs/app/getting-started/installation) - Simplified import structure
-- [Health checks](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) - Kubernetes-compatible monitoring
-- [Base UI](https://base-ui.com/react/overview/quick-start) - Headless components for customization
-- [CVA](http://cva.style/) (Class Variance Authority) - Consistent design system creation
-- [Renovate BOT](https://docs.renovatebot.com/) - Automated security updates
-- Component relationship tools - Graph for managing coupling and cohesion
-- [Semantic Release](https://github.com/semantic-release/semantic-release) - Ready-made configuration for automated changelogs
-- [T3 Env](https://env.t3.gg/) - Streamlined environment variable management
-
-</details>
+Claude Code also loads [`.mcp.json`](.mcp.json), which connects it to the running Next.js dev server and to library documentation. For other agents, add the same two servers to their MCP settings. Storybook's MCP addon serves component docs while it runs.
 
 ## Check a change
 
@@ -139,7 +156,7 @@ pnpm test --run
 pnpm build
 ```
 
-For browser tests, run `pnpm exec playwright install` once, then `pnpm e2e:headless`. [GitHub Actions](.github/workflows) runs the same checks on every pull request. Lint warnings fail it.
+For browser tests, run `pnpm exec playwright install` once, then `pnpm e2e:headless`. [GitHub Actions](.github/workflows) runs the same checks on pull requests to `main`. Lint warnings fail them.
 
 <details>
 <summary><strong>More commands</strong></summary>
