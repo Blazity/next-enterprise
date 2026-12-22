@@ -26,6 +26,7 @@ Read only the guides that match the change. Combine rows as needed. For sessions
 
 | When you change                                | Read                                               |
 | ---------------------------------------------- | -------------------------------------------------- |
+| A fresh copy of the starter, to make it yours  | [New project](agents/new-project.md)               |
 | Routes, layouts or where work runs             | [Application design](agents/application-design.md) |
 | Features, auth or shared module boundaries     | [Modules](agents/modules.md)                       |
 | Service calls, payloads or API errors          | [API clients](agents/api-clients.md)               |
