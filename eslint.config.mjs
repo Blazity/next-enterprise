@@ -9,7 +9,7 @@ import ignores from "./lint/ignores.mjs"
 import project from "./lint/plugin.mjs"
 
 // Application source the project conventions apply to. Config files and scripts at the root are excluded.
-const SOURCE_FILES = ["app/**", "features/**", "components/**", "lib/**", "lp-items.tsx", "instrumentation.ts"]
+const SOURCE_FILES = ["app/**", "features/**", "components/**", "lib/**", "instrumentation.ts"]
 const ENV_MESSAGE = "Read environment variables through `env` from env.mjs, where each one is declared and validated."
 const ENV_PROPERTY = { object: "process", property: "env", message: ENV_MESSAGE }
 // Timers in product code usually patch over an ordering or state problem, and copies of the patch spread.
