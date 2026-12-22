@@ -12,7 +12,7 @@ Put shareable selections in the URL and keep temporary drafts local. Define one 
 - For controls that edit query parameters, add [nuqs](https://nuqs.dev/docs/adapters). Mount `NuqsAdapter` from `nuqs/adapters/next/app` in the nearest shared layout. Share parsers from `nuqs/server` between [`createLoader`](https://nuqs.dev/docs/server-side) on the server and `useQueryStates` in the controls. Let the adapter handle URL updates.
 - Use shallow updates for browser-only views. Use [`shallow: false`](https://nuqs.dev/docs/options#shallow) when a change must rerun the server read. Debounce typing at the URL update so the input remains responsive. Reset pagination in the same update as a filter change and omit defaults from the URL.
 
-Replace the current history entry for edits such as individual keystrokes. Push a new entry for visits users expect to retrace. For discrete tabs, test two quick changes followed immediately by Back and Forward. Batched updates can skip a visit. If each visit needs a synchronous entry, use a focused `history.pushState` call with a serialized URL. Test a direct link and reload too.
+Replace the current history entry for edits such as individual keystrokes. Push a new entry for visits users expect to retrace. When a tab selects server data, render it as a `Link` so the URL and the result change together. When it only switches a browser view and every visit needs its own entry, call `history.pushState` with a serialized URL. It does not rerun the server read. Test two quick changes followed by Back and Forward, and check that the result matches the URL. Test a direct link and reload too.
 
 ## Effects and timing
 
