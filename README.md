@@ -11,8 +11,10 @@
   <a href="https://next-enterprise-landing.vercel.app">Website</a>
   ·
   <a href="https://docs.blazity.com/next-enterprise">Docs</a>
-  ·
-  <a href="https://vercel.com/new/git/external?repository-url=https://github.com/Blazity/next-enterprise">Deploy</a>
+</p>
+
+<p align="center">
+  <a href="https://vercel.com/new/git/external?repository-url=https://github.com/Blazity/next-enterprise"><img src="https://vercel.com/button" alt="Deploy with Vercel"></a>
 </p>
 
 A production-ready template for building enterprise applications with Next.js. This boilerplate provides a solid foundation with carefully selected technologies and ready-to-go infrastructure to help you develop high-quality applications efficiently.
@@ -34,7 +36,7 @@ Open Claude Code, Codex, Cursor or another coding agent in the folder where you 
 Clone https://github.com/Blazity/next-enterprise into a new folder, delete its Git history and turn it into my own project. Read its AGENTS.md first.
 ```
 
-The agent asks what you are building and follows the [new project guide](agents/new-project.md). It replaces the Blazity branding, builds a first page and runs every check.
+The agent asks what you are building and follows the [new project guide](agents/new-project.md). It replaces the Blazity branding, builds a first page and runs every check. From then on, [`AGENTS.md`](AGENTS.md) points it to the guide for each task.
 
 To set it up by hand, go to [Run locally](#run-locally).
 
@@ -81,70 +83,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No account, database or API key is required.
-
-## Build your first feature
-
-A feature is a folder named after what it does. Pages render its one public component, and everything else in the folder stays private.
-
-<details>
-<summary><strong>Add a pricing page by hand</strong></summary>
-
-Start with the one component a page will render, in `features/pricing/components/pricing-section.tsx`.
-
-```tsx
-export function PricingSection() {
-  return (
-    <section aria-labelledby="pricing" className="mx-auto max-w-3xl px-6 py-20">
-      <h1 id="pricing" className="font-heading text-4xl">
-        Pricing
-      </h1>
-      <p className="mt-4">One plan, billed monthly.</p>
-    </section>
-  )
-}
-```
-
-Give it an address in `app/pricing/page.tsx`, then open [localhost:3000/pricing](http://localhost:3000/pricing).
-
-```tsx
-import { PricingSection } from "@/features/pricing/components/pricing-section"
-
-export default function PricingPage() {
-  return <PricingSection />
-}
-```
-
-That is a complete feature. Add a file when the work calls for it.
-
-| When you need               | Add                               | Guide                                  |
-| --------------------------- | --------------------------------- | -------------------------------------- |
-| Data from the server        | `queries.ts`                      | [Server data](agents/server-data.md)   |
-| A form that saves           | `actions.ts`                      | [Forms](agents/forms.md)               |
-| Your own storage            | `repository.ts`                   | [Server data](agents/server-data.md)   |
-| Another service's API       | `lib/api/<capability>.ts`         | [API clients](agents/api-clients.md)   |
-| Live updates in the browser | Query options beside the API call | [Browser data](agents/browser-data.md) |
-
-</details>
-
-## How agents work here
-
-1. **Project defaults.** [`AGENTS.md`](AGENTS.md) is short on purpose. It holds the defaults every change follows and sends the agent to the Next.js docs that ship with the installed version. [`CLAUDE.md`](CLAUDE.md) imports the same file.
-2. **One guide per task.** The index in `AGENTS.md` matches each kind of change to a [task guide](agents), so the agent reads what the task needs and skips the rest.
-3. **Checks that explain themselves.** When a change breaks a convention, the lint error says what to do instead.
-
-Here a page reaches into a feature's private data module.
-
-> Import this feature through `@/features/invoices/components/invoices-section`. Keep its other files private
-
-```diff
-- import { getInvoices } from "@/features/invoices/queries"
-+ import { InvoicesSection } from "@/features/invoices/components/invoices-section"
-```
-
-Inline `eslint-disable` comments have no effect. An exception goes in [`eslint.config.mjs`](eslint.config.mjs) with its reason, where a reviewer will see it.
-
-Claude Code also loads [`.mcp.json`](.mcp.json), which connects it to the running Next.js dev server and to library documentation. For other agents, add the same two servers to their MCP settings. Storybook's MCP addon serves component docs while it runs.
+Open [localhost:3000](http://localhost:3000). No account, database or API key is required. To add your own code, see [Start a feature](agents/modules.md#start-a-feature).
 
 ## Check a change
 
@@ -178,13 +117,7 @@ There is a separate documentation that explains its functionality, highlights co
 
 We encourage you to [visit our docs (docs.blazity.com)](https://docs.blazity.com) to learn more
 
-## Infrastructure and deployments
-
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/Blazity/next-enterprise)
-
-### Custom cloud infrastructure
+## Custom cloud infrastructure
 
 **next-enterprise** offers dedicated infrastructure as code (IaC) solutions built with Terraform, designed specifically for deploying Next.js applications based on our extensive experience working with enterprise clients.
 
