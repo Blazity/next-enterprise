@@ -27,6 +27,9 @@ describe("component styles", () => {
     'const cell = "p-2"; export { cell as cellClasses }',
     'const rowClassName = "text-sm"; export default rowClassName',
     'export const CELL_CLASSES = { base: "p-2" } as const',
+    'export const { cell: tdClass } = { cell: "p-2" }',
+    'export const [tdClass] = ["p-2"]',
+    'export const { base } = { base: "p-2" }; const cell = <td className={base} />',
     'export function buttonStyles() { return "p-2" }',
     'import { cva as variants } from "class-variance-authority"; export const recipe = variants("p-2")',
     'import { cn } from "cn"; export const base = cn("p-2")',
@@ -62,6 +65,8 @@ describe("component styles", () => {
     'import styles from "@/features/invoices/components/list.module.scss"; const row = <tr className={cn(styles.row)} />',
     'import { active } from "@/components/check"; const row = <tr className={cn(active && "bg-white")} />',
     'export const LABEL = "Retry"',
+    'export const { label } = { label: "Retry" }',
+    'const { tdClass } = { tdClass: "p-2" }; export const Cell = () => <td className={tdClass} />',
     'import { Cell } from "@/components/table"; export const Row = () => <Cell className="text-right" />',
     'import { cn } from "cn"; export function Label() { return <span className={cn("px-4")} /> }',
   ])("allows %s", (code) => {
