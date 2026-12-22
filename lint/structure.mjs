@@ -11,7 +11,7 @@ export const fileLayout = {
   meta: {
     type: "suggestion",
     messages: {
-      index: "Name the module for what it defines. Import feature sections directly instead of adding an index file.",
+      index: "Name the module for what it defines. Import it directly instead of adding an index file.",
       name: "Use kebab-case for filenames, including tests and stories (invoice-card.tsx, use-copy.test.ts).",
       folder: "Move this component up one directory. Keep tests and stories beside it.",
       feature: "Name feature folders in kebab-case and put feature components in features/<name>/components/.",
@@ -46,13 +46,11 @@ export const moduleBoundaries = {
       barrel: "Import the defining module directly. Do not re-export imports.",
       app: "Move reusable code out of app/ into a feature or shared module.",
       shared: "Shared code cannot import a feature. Pass the data as props or arguments.",
-      private:
-        "Import this feature through @/features/{{name}}/components/{{name}}-section. Keep its other files private.",
     },
     schema: [],
   },
   create(context) {
-    const [root, own] = projectPath(context).split("/")
+    const [root] = projectPath(context).split("/")
     const imports = new Set()
 
     function check(node) {
@@ -67,13 +65,10 @@ export const moduleBoundaries = {
       if (target.startsWith("/") || target !== path.posix.normalize(target) || target.includes("\\")) {
         return context.report({ node, messageId: "alias" })
       }
-      const [layer, name] = target.split("/")
+      const [layer] = target.split("/")
       if (layer === "app") return context.report({ node, messageId: "app" })
-      if (layer !== "features") return
-      if (root === "components" || root === "lib") return context.report({ node, messageId: "shared" })
-      if (root === "features" && name === own) return
-      if (!name || target !== "features/" + name + "/components/" + name + "-section") {
-        context.report({ node, messageId: "private", data: { name: name || "<name>" } })
+      if (layer === "features" && (root === "components" || root === "lib")) {
+        context.report({ node, messageId: "shared" })
       }
     }
 

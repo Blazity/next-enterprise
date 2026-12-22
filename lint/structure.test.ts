@@ -24,7 +24,8 @@ const form = "features/invoices/components/create-invoice-form.tsx"
 describe("feature boundaries", () => {
   it.each([
     ["app/invoices/page.tsx", section],
-    ["features/projects/components/projects-section.tsx", section],
+    ["app/invoices/[invoiceId]/page.tsx", "@/features/invoices/components/invoice-details"],
+    ["features/projects/components/projects-section.tsx", "@/features/auth/use-session"],
     [form, "@/features/invoices/actions"],
     [form, "@/lib/use-copy"],
     [form, "next-safe-action/hooks"],
@@ -38,12 +39,9 @@ describe("feature boundaries", () => {
     [form, "import(`../actions`)", "alias"],
     [form, 'import "@//features/projects/actions"', "alias"],
     [form, 'import "@/features/invoices/../projects/actions"', "alias"],
-    ["app/page.tsx", 'import "@/features/invoices"', "private"],
-    ["app/page.tsx", 'import "@/features/invoices/components/create-invoice-form"', "private"],
-    [form, 'import("@/features/projects/queries")', "private"],
     [form, 'import "@/app/invoices/page"', "app"],
     ["lib/api/billing.ts", 'import "@/features/invoices/repository"', "shared"],
-    ["lib/read.ts", 'import "@/features/invoices/repository"', "shared"],
+    ["lib/read.ts", 'import("@/features/invoices/repository")', "shared"],
     ["components/list.tsx", `import "${section}"`, "shared"],
     [form, 'export { createInvoice } from "@/features/invoices/actions"', "barrel"],
     [form, 'export * from "@/features/invoices/actions"', "barrel"],
