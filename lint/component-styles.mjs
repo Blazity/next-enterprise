@@ -105,7 +105,9 @@ export const noExportedStyles = {
         const declaration = node.declaration
         if (declaration?.type === "VariableDeclaration") {
           for (const item of declaration.declarations) {
-            checkExport(item, item.id.name)
+            for (const variable of source.getDeclaredVariables(item)) {
+              checkExport(item, variable.name)
+            }
           }
         }
 
