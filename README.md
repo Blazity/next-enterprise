@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/Blazity/next-enterprise/generate"><strong>Use this template</strong></a>
   ·
-  <a href="https://next-enterprise-landing.vercel.app">Website</a>
+  <a href="https://next-enterprise.blazity.com">Website</a>
   ·
   <a href="https://docs.blazity.com/next-enterprise">Docs</a>
 </p>
