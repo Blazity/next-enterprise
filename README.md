@@ -19,7 +19,7 @@
 
 A production-ready template for building enterprise applications with Next.js. This boilerplate provides a solid foundation with carefully selected technologies and ready-to-go infrastructure to help you develop high-quality applications efficiently.
 
-**Built for teams that work with coding agents.** An agent reads a short guide for the kind of change it is making. Lint, types and tests then check the work, and the project's lint errors say how to fix it.
+**Built for teams that work with coding agents.** An agent reads a short guide for the kind of change it is making. Lint, types and tests then check the work. When a project lint rule fails, the error explains how to fix it and points to the relevant guide.
 
 ## Motivation
 

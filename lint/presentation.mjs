@@ -10,7 +10,7 @@ export const noClassNameTemplate = {
     type: "problem",
     messages: {
       useCn:
-        'Build the class name with cn() from the cn package (import { cn } from "cn"), for example cn("px-4", isActive && "bg-neutral-900").',
+        'Build the class name with cn() from the cn package, for example cn("px-4", isActive && "bg-neutral-900"). See agents/components.md.',
     },
     schema: [],
   },
@@ -33,7 +33,7 @@ export const noRawImg = {
     type: "problem",
     messages: {
       useImg:
-        'Render images with <Image> from @/components/image (same props as next/image). For an image the optimizer cannot handle, pass native="generated" | "external" | "vector".',
+        'Render images with <Image> from @/components/image. For an image the optimizer cannot handle, pass native="generated" | "external" | "vector". See agents/images.md.',
     },
     schema: [],
   },
@@ -54,7 +54,7 @@ export const noBackgroundImage = {
     type: "problem",
     messages: {
       useImgFill:
-        "Draw photos with <Image fill sizes=...> inside a relatively positioned element instead of a CSS background, so they are optimized. Gradients belong in Tailwind classes.",
+        "Draw photos with <Image fill sizes=...> inside a relatively positioned element so they are optimized. Use Tailwind classes for gradients. See agents/images.md.",
     },
     schema: [],
   },
@@ -94,7 +94,7 @@ export const noHexColorClass = {
     type: "problem",
     messages: {
       useToken:
-        "Use a colour from the theme (for example bg-neutral-900, text-accent). If the colour is missing, add it to @theme in styles/tailwind.css instead of using a hex value.",
+        "Use a theme colour such as bg-neutral-900 or text-accent. Add missing colours to @theme in styles/tailwind.css. See agents/components.md.",
     },
     schema: [],
   },

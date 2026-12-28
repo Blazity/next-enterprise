@@ -11,10 +11,12 @@ export const fileLayout = {
   meta: {
     type: "suggestion",
     messages: {
-      index: "Name the module for what it defines. Import it directly instead of adding an index file.",
-      name: "Use kebab-case for filenames, including tests and stories (invoice-card.tsx, use-copy.test.ts).",
-      folder: "Move this component up one directory. Keep tests and stories beside it.",
-      feature: "Name feature folders in kebab-case and put feature components in features/<name>/components/.",
+      index:
+        "Name the module for what it defines. Import it directly instead of adding an index file. See agents/modules.md.",
+      name: "Use kebab-case for filenames, including tests and stories (invoice-card.tsx, use-copy.test.ts). See agents/components.md.",
+      folder: "Move this component up one directory. Keep tests and stories beside it. See agents/components.md.",
+      feature:
+        "Name feature folders in kebab-case and put feature components in features/<name>/components/. See agents/modules.md.",
     },
     schema: [],
   },
@@ -42,10 +44,10 @@ export const moduleBoundaries = {
   meta: {
     type: "problem",
     messages: {
-      alias: "Import project files directly through @/ without relative segments.",
-      barrel: "Import the defining module directly. Do not re-export imports.",
-      app: "Move reusable code out of app/ into a feature or shared module.",
-      shared: "Shared code cannot import a feature. Pass the data as props or arguments.",
+      alias: "Import project files directly through @/ without relative segments. See agents/modules.md.",
+      barrel: "Import the defining module directly. Do not re-export imports. See agents/modules.md.",
+      app: "Move reusable code out of app/ into a feature or shared module. See agents/modules.md.",
+      shared: "Shared code cannot import a feature. Pass the data as props or arguments. See agents/modules.md.",
     },
     schema: [],
   },

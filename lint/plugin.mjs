@@ -23,9 +23,9 @@ const useServerLocation = {
     messages: {
       wrongFile:
         "Put server actions in features/<name>/actions.ts and build them with actionClient from @/lib/safe-action. " +
-        '"use server" is not allowed in other files.',
+        '"use server" is not allowed in other files. See agents/forms.md.',
       inline:
-        'Do not mark single functions with "use server". Add the action to features/<name>/actions.ts and build it with actionClient.',
+        'Do not mark single functions with "use server". Add the action to features/<name>/actions.ts and build it with actionClient. See agents/forms.md.',
     },
     schema: [],
   },
@@ -60,7 +60,7 @@ const noLintDirective = {
     type: "problem",
     messages: {
       fixCause:
-        "Fix the code instead of disabling the rule. If the rule is wrong for a whole file, turn it off for that file in eslint.config.mjs with a comment that gives the reason.",
+        "Fix the code or scope the exception to the affected files in eslint.config.mjs with a comment explaining why. See agents/tooling.md.",
     },
     schema: [],
   },
@@ -81,7 +81,7 @@ const noStopgapNote = {
     type: "problem",
     messages: {
       fixNow:
-        "Do not leave TODO, FIXME, HACK, XXX or workaround notes: the next change copies them as the pattern. Fix the cause in this change, or track the follow-up as an issue. A comment states why the code is as it is, for example a constraint of a library.",
+        "Remove TODO, FIXME, HACK, XXX or workaround notes. Fix the cause or track the follow-up in an issue. See agents/tooling.md.",
     },
     schema: [],
   },
