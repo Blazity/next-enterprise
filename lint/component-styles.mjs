@@ -42,7 +42,8 @@ export const noExportedStyles = {
     type: "problem",
     schema: [],
     messages: {
-      privateStyles: "Keep styles inside the component. Accept className and merge it last with cn().",
+      privateStyles:
+        "Keep styles inside the component. Accept className and merge it last with cn(). See agents/components.md.",
     },
   },
   create(context) {
