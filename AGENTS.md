@@ -39,7 +39,10 @@ Read only the guides that match the change. Combine rows as needed. For sessions
 | Images, sizing or preloading                   | [Images](agents/images.md)                         |
 | Formatting, lint, env, dependencies or tools   | [Tooling](agents/tooling.md)                       |
 
-When a product decision or a verification step changes, follow [Atlas setup](.ai/skills/atlas-setup/SKILL.md) for a focused refresh. Keep engineering rules in the guides above. Routine edits need no new record.
+Run Atlas commands from the repository root with `pnpm exec atlas`, including commands in skills.
+
+- When a product decision or verification step changes, use [Atlas setup](.ai/skills/atlas-setup/SKILL.md) for a focused refresh. Keep engineering rules in the guides above. Routine edits need no new record.
+- For [context cleanup](.ai/skills/atlas-compact/SKILL.md), include files the user names even if doctor flags none.
 
 ## Before review
 
