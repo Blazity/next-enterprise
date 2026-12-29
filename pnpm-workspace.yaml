@@ -11,5 +11,14 @@ overrides:
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
 
-# Install only package versions published at least 7 days ago (in minutes).
+# Require seven days of release history by default (in minutes).
 minimumReleaseAge: 10080
+
+# The starter ships the managed skills from this exact CLI release.
+minimumReleaseAgeExclude:
+  - "@blazity-atlas/core@0.7.0"
+
+# Atlas manages the checked-in skill selection and links. Skip pnpm's second installation.
+permissions:
+  "@blazity-atlas/core":
+    skills: false

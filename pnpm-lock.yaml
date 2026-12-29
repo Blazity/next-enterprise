@@ -265,6 +265,9 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.65.1)
+      '@blazity-atlas/core':
+        specifier: 0.7.0
+        version: 0.7.0
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
@@ -1143,6 +1146,19 @@ packages:
 
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
+
+  '@blazity-atlas/core@0.7.0':
+    resolution: {integrity: sha512-Ev/nGTwX7llVVNvRIl8lmeZN3t4j/oFw+utR1JGxcc0ae8qISk+G08FLVuoZ2uw6+QtJPQge9fDeaURZj75rTQ==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  '@clack/core@0.3.5':
+    resolution: {integrity: sha512-5cfhQNH+1VQ2xLQlmzXMqUoiaH0lRBq9/CLW9lTyMbuKLC3+xEK01tHVvyut++mLOn5urSHmkm6I0Lg9MaJSTQ==}
+
+  '@clack/prompts@0.7.0':
+    resolution: {integrity: sha512-0MhX9/B4iL6Re04jPrttDm+BsP8y6mS7byuv0BvXgdXhbV5PdlsHt55dvNsuBCPZ7xq1oTAOOuotR9NFbQyMSA==}
+    bundledDependencies:
+      - is-unicode-supported
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -9210,6 +9226,21 @@ snapshots:
       '@types/react': 19.3.3
 
   '@bcoe/v8-coverage@0.2.3': {}
+
+  '@blazity-atlas/core@0.7.0':
+    dependencies:
+      '@clack/prompts': 0.7.0
+
+  '@clack/core@0.3.5':
+    dependencies:
+      picocolors: 1.1.1
+      sisteransi: 1.0.5
+
+  '@clack/prompts@0.7.0':
+    dependencies:
+      '@clack/core': 0.3.5
+      picocolors: 1.1.1
+      sisteransi: 1.0.5
 
   '@colors/colors@1.5.0':
     optional: true

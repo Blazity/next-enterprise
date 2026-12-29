@@ -36,7 +36,15 @@ Open Claude Code, Codex, Cursor or another coding agent in the folder where you 
 Clone https://github.com/Blazity/next-enterprise into a new folder, delete its Git history and turn it into my own project. Read its AGENTS.md first.
 ```
 
-The agent asks what you are building, replaces the Blazity branding, builds a first page and runs every check. To see how the project guides agents after that, read [AI Coding Agents](https://docs.blazity.com/next-enterprise/development/ai-agents) in the docs.
+Describe the first feature in the same prompt if you already know what you want. The [first-project guide](agents/new-project.md) asks the agent to reuse your brief, replace the branding, build the feature and verify it.
+
+### What the next agent picks up
+
+[Next Enterprise guides](AGENTS.md) cover how to build the app. [Atlas](https://github.com/Blazity/atlas) keeps [project decisions](.ai/memory/README.md), [terms](.ai/LANGUAGE.md) and links to the checks that prove them. For example, a later change to routing can use the [health probe test](e2e/health.spec.ts) to check that existing deployment paths still work.
+
+The starter includes the minimal Atlas workspace. No separate initialization is needed. The setup advisory is expected until the first project handoff. CI runs `pnpm exec atlas doctor` to check workspace structure. It cannot verify product behavior. Ordinary changes need no planning or review documents.
+
+Read [AI Coding Agents](https://docs.blazity.com/next-enterprise/development/ai-agents) for more on the engineering guides.
 
 To set it up by hand, go to [Run locally](#run-locally).
 
@@ -49,7 +57,7 @@ To set it up by hand, go to [Run locally](#run-locally).
 | **Forms and config** | next-safe-action, Zod, validated environment variables                                                                       |
 | **Tests**            | Vitest, React Testing Library, Playwright                                                                                    |
 | **Operations**       | OpenTelemetry, health check, bundle analysis on pull requests                                                                |
-| **Dependencies**     | A [seven-day wait](pnpm-workspace.yaml) before a new release can be installed, and Renovate pull requests for security fixes |
+| **Dependencies**     | A [seven-day wait](pnpm-workspace.yaml) with one exception for `@blazity-atlas/core@0.7.0`, plus Renovate security updates |
 
 <details>
 <summary><strong>All integrated features</strong></summary>
@@ -88,6 +96,7 @@ Open [localhost:3000](http://localhost:3000). No account, database or API key is
 ## Check a change
 
 ```sh
+pnpm exec atlas doctor
 pnpm lint
 pnpm prettier
 pnpm typecheck

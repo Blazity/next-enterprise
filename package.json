@@ -54,6 +54,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@blazity-atlas/core": "0.7.0",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-links": "^10.6.9",
