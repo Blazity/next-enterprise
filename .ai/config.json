@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "atlasVersion": "0.7.0",
+  "template": "minimal",
+  "setupState": "scaffolded",
+  "artifactRoot": ".ai",
+  "agentSurfaces": [
+    "claude",
+    "agents",
+    "cursor"
+  ],
+  "paths": {
+    "language": "LANGUAGE.md",
+    "memory": "memory",
+    "plans": null,
+    "research": null,
+    "decisions": null,
+    "adrs": null,
+    "results": null,
+    "skills": "skills"
+  },
+  "pathAliases": {},
+  "managedSkills": [
+    "atlas-setup",
+    "atlas-compact"
+  ]
+}

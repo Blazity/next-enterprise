@@ -22,6 +22,9 @@ jobs:
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
 
+      - name: Check Atlas workspace
+        run: pnpm exec atlas doctor
+
       - name: Lint check
         run: pnpm run lint
       - name: Format check
