@@ -152,7 +152,7 @@ _More coming soon._
 
 ### Active maintainers
 
-- Jakub Jabłoński ([jjablonski-it](https://github.com/jjablonski-it)) - Head of Integrations
+- Jakub Jabłoński ([jjablonski-it](https://github.com/jjablonski-it))
 - Karol Chudzik ([iipanda](https://github.com/iipanda))
 
 ### All-time contributors
